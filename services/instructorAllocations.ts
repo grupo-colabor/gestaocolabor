@@ -21,6 +21,9 @@ export async function fetchInstructorAllocations() {
       .from('instructor_allocations')
       .select('*')
       .order('start_date', { ascending: true })
+      // Desempate: muitas alocações começam no mesmo dia, e sem ordem total
+      // uma linha pode pular a virada de página (ver fetchAllPaginated).
+      .order('id', { ascending: true })
       .range(from, to)
   );
 }

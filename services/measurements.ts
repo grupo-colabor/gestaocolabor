@@ -20,12 +20,17 @@ const SELECT_FIELDS = `
 
 // Pagina via fetchAllPaginated: select() sem .range() é cortado
 // silenciosamente em ~1000 linhas pelo PostgREST/Supabase.
+// O desempate por `id` é o que torna a paginação estável: medições criadas no
+// mesmo instante (importação, criação em lote) empatam em `created_at`, e sem
+// ordem total o Postgres pode devolver o empate em ordem diferente a cada
+// página — uma medição pularia a virada e a demanda pareceria "sem medição".
 export async function fetchMeasurements(): Promise<MeasurementRow[]> {
   return fetchAllPaginated<MeasurementRow>((from, to) =>
     supabase
       .from('measurements')
       .select(SELECT_FIELDS)
       .order('created_at', { ascending: false })
+      .order('id', { ascending: true })
       .range(from, to)
   );
 }

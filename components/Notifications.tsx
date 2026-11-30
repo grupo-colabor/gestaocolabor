@@ -32,6 +32,8 @@ const AlertCard = ({
   items,
   renderItem,
   loading = false,
+  erro = null,
+  onRetry,
   isExpanded,
   onToggle,
   customFooter,
@@ -47,12 +49,21 @@ const AlertCard = ({
   items: any[];
   renderItem: (item: any) => React.ReactNode;
   loading?: boolean;
+  /**
+   * Falha ao carregar os dados DESTE card. Com erro o card nunca mostra
+   * "Nenhuma pendência", nem contador, nem lista: uma carga que falhou não é
+   * "zero pendências". Os blocos que leem só o contexto não passam esta prop.
+   */
+  erro?: string | null;
+  /** Botão "Atualizar" do aviso de erro (refaz a carga). */
+  onRetry?: () => void;
   isExpanded: boolean;
   onToggle: () => void;
   customFooter?: React.ReactNode;
 }) => {
   const visibleItems = isExpanded ? items : items.slice(0, PREVIEW_COUNT);
   const hiddenCount = items.length - PREVIEW_COUNT;
+  const comErro = !loading && !!erro;
 
   return (
     <div className={`bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden border-l-4 ${accentColor}`}>
@@ -62,22 +73,41 @@ const AlertCard = ({
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="text-sm font-black text-slate-800 uppercase tracking-tight">{title}</h3>
-          <p className="text-xs font-bold text-slate-400 mt-0.5">
+          <p className={`text-xs font-bold mt-0.5 ${comErro ? 'text-red-600' : 'text-slate-400'}`}>
             {loading
               ? 'Carregando...'
-              : count > 0
-                ? subtitle
-                : `Nenhuma pendência no momento ✅`}
+              : comErro
+                ? 'Não foi possível carregar as pendências'
+                : count > 0
+                  ? subtitle
+                  : `Nenhuma pendência no momento ✅`}
           </p>
         </div>
-        {!loading && count > 0 && (
+        {!loading && !comErro && count > 0 && (
           <span className={`shrink-0 text-[11px] font-black px-3 py-1 rounded-full ${badgeClass}`}>
             {count}
           </span>
         )}
       </div>
 
-      {!loading && items.length > 0 && (
+      {comErro && (
+        <div className="p-4">
+          <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between gap-3">
+            <p className="text-[11px] font-bold text-red-700 break-words min-w-0">{erro}</p>
+            {onRetry && (
+              <button
+                type="button"
+                onClick={onRetry}
+                className="shrink-0 px-3 py-1.5 bg-white border border-red-200 rounded-lg text-[10px] font-black text-red-700 uppercase tracking-widest hover:bg-red-100 transition-colors"
+              >
+                Atualizar
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {!loading && !comErro && items.length > 0 && (
         <div className="p-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {visibleItems.map((item, idx) => (
@@ -320,8 +350,15 @@ const Notifications: React.FC = () => {
 
   // --- DemandRow clicável ---
   const DemandRow = ({
-    d, badge, badgeCls, targetView,
-  }: { d: any; badge: string; badgeCls: string; targetView: TargetView }) => (
+    d, badge, badgeCls, targetView, detalhe,
+  }: {
+    d: any;
+    badge: string;
+    badgeCls: string;
+    targetView: TargetView;
+    /** Linhas extras abaixo do período (ex.: quem está sem nota). Ausente = linha de sempre. */
+    detalhe?: React.ReactNode;
+  }) => (
     <button
       onClick={() => handleDemandClick(d.id, targetView)}
       className="w-full p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between gap-2 hover:bg-blue-50 hover:border-blue-200 transition-colors group text-left"
@@ -341,6 +378,7 @@ const Notifications: React.FC = () => {
             <p className="text-[9px] font-bold text-slate-400 uppercase truncate">{d.corredor}</p>
           )}
           <p className="text-[9px] font-bold text-slate-400 tabular-nums">{formatPeriod(d.startDate, d.endDate)}</p>
+          {detalhe != null && detalhe !== false && <div className="mt-1 space-y-0.5">{detalhe}</div>}
         </div>
       </div>
       <div className="flex items-center gap-1.5 shrink-0">

@@ -5,9 +5,9 @@
  *
  * Exercita a regra pura de domain/notasFiscaisPendentes.ts:
  *
- *  [1]  parâmetros provisórios (corte e modos de locomoção) e a dica do card;
+ *  [1]  parâmetros decididos (corte 21/11/2026 e modos de locomoção) e a dica;
  *  [2]  universo: concluída sim; em andamento, cancelada e No-Show não;
- *  [3]  corte por dia de término (o próprio dia entra);
+ *  [3]  corte pelo dia de término de parede (o próprio dia entra);
  *  [4]  o que é nota: arquivo, "não vinculado", avulso, otherId, categoria,
  *       valor vazio; NF só na Logística não resolve (mas acende a dica);
  *  [5]  modos de hospedagem e locomoção; forma de pagamento não importa;
@@ -64,8 +64,9 @@ const dem = (over: Record<string, unknown> = {}): any => ({
   tipo: 'cliente',
   status: 'CONCLUIDA',
   instructorId: 'A',
-  startDate: '2026-03-01T11:00:00+00:00',
-  endDate: '2026-03-02T20:00:00+00:00',
+  // Horário de parede, como o PostgREST devolve (ver domain/demandDateTime.ts).
+  startDate: '2026-11-23T08:00:00+00:00',
+  endDate: '2026-11-24T18:00:00+00:00',
   ...over,
 });
 
@@ -100,7 +101,7 @@ const arquivo = (category: string, over: Record<string, unknown> = {}): any => (
   name: 'nota.pdf',
   url: 'https://storage.exemplo/measurement/nota.pdf',
   type: 'application/pdf',
-  date: '2026-03-03',
+  date: '2026-11-25',
   category,
   value: 350,
   bucket: 'measurement',
@@ -115,7 +116,7 @@ const avulso = (category: string, over: Record<string, unknown> = {}): any => ({
   name: 'Valor avulso',
   url: '#',
   type: 'text/plain',
-  date: '2026-03-03',
+  date: '2026-11-25',
   category,
   value: 350,
   ...over,
@@ -173,13 +174,13 @@ function pessoa(r: NotasFiscaisPendentes<any>, secao: 'hospedagem' | 'locomocao'
 }
 
 /* ========================================================================== */
-console.log('\n[1] Parâmetros provisórios e dica do card');
+console.log('\n[1] Parâmetros decididos e dica do card');
 /* ========================================================================== */
 
-eq('locomoção com nota (provisório): Táxi, Aplicativo e Outros', [...MODOS_LOCOMOCAO_COM_NOTA], ['TAXI', 'CARRO_APLICATIVO', 'OUTROS']);
-check('Carro Alugado fora (provisório, decisão 1 aberta)', !MODOS_LOCOMOCAO_COM_NOTA.includes('CARRO_ALUGADO'));
-check('Carro Próprio fora', !MODOS_LOCOMOCAO_COM_NOTA.includes('CARRO_PROPRIO'));
-eq('sem data de corte (provisório, decisão 4 aberta)', NOTAS_FISCAIS_CORTE, null);
+eq('locomoção com nota (decisão 1): Táxi, Aplicativo e Outros', [...MODOS_LOCOMOCAO_COM_NOTA], ['TAXI', 'CARRO_APLICATIVO', 'OUTROS']);
+check('Carro Alugado fora (decisão 1)', !MODOS_LOCOMOCAO_COM_NOTA.includes('CARRO_ALUGADO'));
+check('Carro Próprio fora (decisão 1)', !MODOS_LOCOMOCAO_COM_NOTA.includes('CARRO_PROPRIO'));
+eq('corte em 21/11/2026 (decisão 4)', NOTAS_FISCAIS_CORTE, '2026-11-21');
 eq('hospedagem com nota = "Hotel Requerido"', MODO_HOSPEDAGEM_COM_NOTA, 'PRECISA_HOTEL');
 eq('texto da dica', DICA_NF_SO_NA_LOGISTICA, 'NF anexada na Logística, anexe na Medição');
 
@@ -211,14 +212,24 @@ console.log('\n[3] Corte por dia de término');
 /* ========================================================================== */
 {
   const blocos = [hotel()];
+  // Sem opção: vale a constante (21/11/2026), pelo dia de PAREDE do término.
+  const fimEm = (fim: unknown) => faltam(rodar({ demandas: so(dem({ endDate: fim })), blocos }), 'hospedagem');
+  eq('termina em 21/11 (o próprio dia): entra', fimEm('2026-11-21T18:00:00+00:00'), ['A']);
+  eq('termina depois de 21/11: entra', fimEm('2026-11-28T18:00:00+00:00'), ['A']);
+  eq('termina em 20/11: fora', fimEm('2026-11-20T18:00:00+00:00'), null);
+  eq('termina 20/11 às 23:59 de parede: fora (não desloca fuso)', fimEm('2026-11-20T23:59:00+00:00'), null);
+  eq('termina 21/11 às 00:30 de parede (noturno): entra (não volta um dia)', fimEm('2026-11-21T00:30:00+00:00'), ['A']);
+  eq('parede sem fuso "2026-11-21T08:00": entra', fimEm('2026-11-21T08:00'), ['A']);
+  eq('só a data "2026-11-21": entra', fimEm('2026-11-21'), ['A']);
+  eq('sem data de término: fora', fimEm(''), null);
+  eq('término nulo: fora', fimEm(null), null);
+
+  // A opção sobrescreve a constante.
   const comFim = (fim: string, corte: string | null) =>
     faltam(rodar({ demandas: so(dem({ endDate: fim })), blocos }, { corte }), 'hospedagem');
-  eq('termina NO dia do corte: entra', comFim('2026-03-01T20:00:00+00:00', '2026-03-01'), ['A']);
-  eq('termina depois do corte: entra', comFim('2026-03-05T20:00:00+00:00', '2026-03-01'), ['A']);
-  eq('termina na véspera do corte: fora', comFim('2026-02-28T23:59:00+00:00', '2026-03-01'), null);
-  eq('sem corte: entra', comFim('2020-01-10T20:00:00+00:00', null), ['A']);
-  eq('sem data de término com corte: fora', comFim('', '2026-03-01'), null);
-  eq('sem opção: vale a constante (sem corte)', faltam(rodar({ demandas: so(dem({ endDate: '2020-01-10T20:00:00+00:00' })), blocos }), 'hospedagem'), ['A']);
+  eq('opção corte: o próprio dia entra', comFim('2026-03-01T20:00:00+00:00', '2026-03-01'), ['A']);
+  eq('opção corte: a véspera fica fora', comFim('2026-02-28T23:59:00+00:00', '2026-03-01'), null);
+  eq('opção corte null: todo o histórico entra', comFim('2020-01-10T20:00:00+00:00', null), ['A']);
 }
 
 /* ========================================================================== */
@@ -360,8 +371,8 @@ console.log('\n[7] Bloco sem dono — regra tolerante');
 
   // Demanda dividida: A (principal) e B por alocação, sem acompanhante, um hotel anônimo.
   const alocacoes = [
-    { id: 'AL-1', demandId: 'DEM-1', instructorId: 'A', startDate: '2026-03-01', endDate: '2026-03-01' },
-    { id: 'AL-2', demandId: 'DEM-1', instructorId: 'B', startDate: '2026-03-02', endDate: '2026-03-02' },
+    { id: 'AL-1', demandId: 'DEM-1', instructorId: 'A', startDate: '2026-11-23', endDate: '2026-11-23' },
+    { id: 'AL-2', demandId: 'DEM-1', instructorId: 'B', startDate: '2026-11-24', endDate: '2026-11-24' },
   ];
   const dividida = (attachments: any[], blocos = [hotel()]) =>
     rodar({ demandas: so(dem()), blocos, alocacoes, medicoes: [med(attachments)] });

@@ -79,6 +79,7 @@
  */
 import type { Demand } from '../types';
 import { isInternalDemand } from './demandLabel';
+import { toDemandDateInput } from './demandDateTime';
 import type { InstructorAllocationLike } from './demandInstructors';
 import {
   resolveMeasurementPeople,
@@ -97,21 +98,24 @@ import { temArquivo } from './expenseValueIssues';
 
 /**
  * Data de corte ('YYYY-MM-DD'): só entram demandas que terminam neste dia ou
- * depois. `null` = sem corte (todo o histórico).
+ * depois — o próprio dia entra. `null` = sem corte (todo o histórico).
  *
- * PROVISÓRIO: o valor será escolhido pela consulta 1 do SQL de corte (demandas
- * e pessoas sem nota por mês de término). A comparação usa o dia de término em
- * UTC (`endDate.slice(0, 10)`), o mesmo critério de mês da consulta.
+ * 21/11/2026, decidido em 30/11/2026 a partir da consulta 1 do SQL de corte
+ * (demandas e pessoas sem nota por mês de término).
+ *
+ * O "dia de término" é o dia DIGITADO no formulário (`toDemandDateInput`):
+ * `end_date` guarda horário de parede, não instante (ver
+ * domain/demandDateTime.ts). É o mesmo dia que a consulta lê em UTC.
  */
-export const NOTAS_FISCAIS_CORTE: string | null = null;
+export const NOTAS_FISCAIS_CORTE: string | null = '2026-11-21';
 
 /**
  * Modos de locomoção que geram nota fiscal (valores de `transport_mode`).
  *
- * PROVISÓRIO até a consulta 2 do SQL de corte: Táxi, Aplicativo e Outros —
- * os três para os quais o formulário de logística já pede "Nota Fiscal".
- * CARRO_ALUGADO está em avaliação. CARRO_PROPRIO fica fora: não há nota de
- * locomoção para carro próprio e a pendência nunca sumiria. NA,
+ * Táxi, Aplicativo e Outros — os três para os quais o formulário de logística
+ * já pede "Nota Fiscal". Decidido em 30/11/2026 a partir da consulta 2 do SQL
+ * de corte. Ficam fora, pela mesma decisão, CARRO_ALUGADO e CARRO_PROPRIO
+ * (este nem tem nota de locomoção: a pendência nunca sumiria). NA,
  * NAO_NECESSARIO (online) e vazio nunca geram.
  */
 export const MODOS_LOCOMOCAO_COM_NOTA: readonly string[] = ['TAXI', 'CARRO_APLICATIVO', 'OUTROS'];
@@ -229,7 +233,8 @@ function entraNaRegra(demand: NotaFiscalDemandLike, status: string, corte: strin
   if (status === 'CANCELADA' || demand.status === 'CANCELADA') return false;
   if (status !== 'CONCLUIDA') return false;
   if (corte) {
-    const fim = String(demand.endDate ?? '').slice(0, 10);
+    // Dia de parede, por string — nunca por `new Date()` (ver NOTAS_FISCAIS_CORTE).
+    const fim = toDemandDateInput(demand.endDate);
     if (!fim || fim < corte) return false;
   }
   return true;

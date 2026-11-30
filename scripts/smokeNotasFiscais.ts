@@ -476,5 +476,45 @@ console.log('\n[9] Pureza');
   check('dono da nota = resolvePersonBlocks (sem cópia da regra)', /resolvePersonBlocks\(/.test(fonte) && !/normalizeMeasurementBlocks\(/.test(fonte));
 }
 
+/* ========================================================================== */
+console.log('\n[10] Carga: só fetchers paginados existentes, erro propaga');
+/* ========================================================================== */
+{
+  const ler = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
+  const semComentarios = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  /** Corpo de `export async function nome` até a próxima declaração exportada. */
+  const corpo = (src: string, nome: string) => {
+    const i = src.indexOf(`export async function ${nome}(`);
+    if (i < 0) return '';
+    const j = src.indexOf('\nexport ', i + 1);
+    return src.slice(i, j < 0 ? undefined : j);
+  };
+
+  const FETCHERS: [arquivo: string, nome: string, desempate: RegExp][] = [
+    ['services/measurements.ts', 'fetchMeasurements', /\.order\('created_at'[^)]*\)\s*\.order\('id'/],
+    ['services/logistics.ts', 'fetchAllLogisticBlocks', /\.order\('id'/],
+    ['services/logisticAllocations.ts', 'fetchLogisticAllocations', /\.order\('demand_id'/],
+    ['services/instructorAllocations.ts', 'fetchInstructorAllocations', /\.order\('start_date'[^)]*\)\s*[\s\S]{0,200}\.order\('id'/],
+    ['services/demandParticipants.ts', 'fetchDemandParticipants', /\.order\('id'/],
+    ['services/companionAllocations.ts', 'fetchCompanionAllocations', /\.order\('id'/],
+  ];
+
+  const loader = semComentarios(ler('services/notasFiscaisData.ts'));
+  const lido = corpo(loader, 'loadNotasFiscaisData');
+  check('loadNotasFiscaisData existe', lido.length > 0);
+  check('carga sem query nova (não fala com o supabase direto)', !/supabase|\.from\(/.test(loader));
+  check('carga sem catch: o erro chega à tela', !/\bcatch\b|\.catch\(|\btry\b/.test(loader));
+  check('carga num Promise.all (rejeita na primeira falha)', /await Promise\.all\(\[/.test(lido));
+  check('carga não devolve lista vazia de fallback', !/\?\?\s*\[\]|\|\|\s*\[\]/.test(lido.replace(/Array\.isArray\(r\.attachments\) \? r\.attachments : \[\]/, '')));
+
+  for (const [arquivo, nome, desempate] of FETCHERS) {
+    check(`carga chama ${nome}`, new RegExp(`\\b${nome}\\(\\)`).test(lido));
+    const f = corpo(semComentarios(ler(arquivo)), nome);
+    check(`${nome}: paginado (fetchAllPaginated)`, /fetchAllPaginated</.test(f));
+    check(`${nome}: ordem estável`, desempate.test(f));
+    check(`${nome}: falha não vira lista vazia`, !/catch[\s\S]*?return\s*\[\]/.test(f) && (!/\bcatch\b/.test(f) || /catch[\s\S]*?throw /.test(f)));
+  }
+}
+
 console.log(falhas === 0 ? '\n✅ SMOKE NOTAS FISCAIS: OK' : `\n❌ SMOKE NOTAS FISCAIS: ${falhas} falha(s)`);
 process.exit(falhas === 0 ? 0 : 1);

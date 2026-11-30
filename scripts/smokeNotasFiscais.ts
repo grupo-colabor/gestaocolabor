@@ -18,6 +18,11 @@
  *  [8]  bordas: sem medição, sem ninguém no cadastro, v1 só com participante,
  *       linha legada (cliente × interna), bloco de demanda inexistente;
  *  [9]  pureza: a entrada não é alterada; o módulo não importa I/O.
+ *  [10] carga: só fetchers paginados existentes, erro propaga (fonte);
+ *  [11] texto do card: nomes, papel, "Titular não definido" e dicas.
+ *
+ * A tela montada (carregando, erro com "Atualizar", contador do topo,
+ * clique) é coberta por npm run smoke:notas-fiscais-tela.
  *
  * Sai com código 1 se qualquer asserção falhar.
  */
@@ -33,6 +38,10 @@ import {
   type NotasFiscaisOptions,
   type NotasFiscaisPendentes,
   type PessoaSemNota,
+  resumoNotaFiscal,
+  ROTULO_SEM_TITULAR,
+  ROTULO_INSTRUTOR_DESCONHECIDO,
+  DICA_SEM_MEDICAO,
 } from '../domain/notasFiscaisPendentes';
 
 let falhas = 0;
@@ -415,6 +424,43 @@ console.log('\n[7] Bloco sem dono — regra tolerante');
   const saiuSemNota = rodar({ demandas: so(dem()), blocos: [hotel({ instructor_id: 'X', instructor_name: 'Xavier' })] });
   eq('quem saiu, sem nota: pendente no titular', faltam(saiuSemNota, 'hospedagem'), ['A']);
   eq('…com o nome dela como dica', pessoa(saiuSemNota, 'hospedagem', 'A')?.nomesDigitados, ['Xavier']);
+
+  // Absorvente com bloco próprio NÃO previsto (N/A): a tolerância continua valendo —
+  // só bloco próprio PREVISTO torna a exigência estrita.
+  const absorventeNA = (attachments: any[]) =>
+    rodar({ demandas: so(dem()), blocos: [hotel({ instructor_id: 'A', lodging_mode: 'NA' }), hotel({ block_order: 1 })], alocacoes, medicoes: [med(attachments)] });
+  eq('absorvente com bloco N/A + anônimo previsto, sem nota: pendente nele', faltam(absorventeNA([]), 'hospedagem'), ['A']);
+  eq('…a nota do 2º titular (sem bloco próprio) resolve', faltam(absorventeNA([arquivo('HOSPEDAGEM', { instructorId: 'B' })]), 'hospedagem'), null);
+
+  // Bloco próprio conta "previsto ou não": quem tem bloco do tipo, mesmo vazio
+  // (o que ensureLogisticBlocksForPerson cria), não é candidato a dono do anônimo.
+  eq('acompanhante com bloco próprio VAZIO não resolve o anônimo com a nota dele',
+    faltam(rodar({
+      demandas: so(dem()),
+      blocos: [hotel({ instructor_id: 'A', lodging_mode: 'NA' }), hotel({ instructor_id: 'C', lodging_mode: null, block_order: 1 }), hotel({ block_order: 2 })],
+      acompanhantes,
+      medicoes: [med([arquivo('HOSPEDAGEM', { instructorId: 'C' })])],
+    }), 'hospedagem'), ['A']);
+
+  // Candidato não é só titular: acompanhante e participante sem bloco próprio também resolvem.
+  eq('acompanhante SEM bloco próprio: a nota dele resolve o anônimo',
+    faltam(rodar({ demandas: so(dem()), blocos: [hotel()], acompanhantes, medicoes: [med([arquivo('HOSPEDAGEM', { instructorId: 'C' })])] }), 'hospedagem'), null);
+  eq('participante SEM bloco próprio: a nota dele resolve o anônimo',
+    faltam(rodar({
+      demandas: so(dem({ tipo: 'interna' })),
+      blocos: [hotel()],
+      participantes: [{ demandId: 'DEM-1', instructorId: 'P' }],
+      medicoes: [med([arquivo('HOSPEDAGEM', { instructorId: 'P' })])],
+    }), 'hospedagem'), null);
+
+  // A dica vem também do bloco sem dono que se soma à exigência estrita do absorvente.
+  const dicaDoAnonimo = rodar({
+    demandas: so(dem()),
+    blocos: [hotel({ instructor_id: 'A' }), hotel({ block_order: 1, hotel_receipt_urls: ['hotel-receipts/x/nf.pdf'] })],
+    acompanhantes,
+    medicoes: [med([])],
+  });
+  check('NF na Logística só no bloco anônimo: dica acesa no absorvente', pessoa(dicaDoAnonimo, 'hospedagem', 'A')?.nfNaLogistica === true);
 }
 
 /* ========================================================================== */
@@ -443,6 +489,20 @@ console.log('\n[8] Bordas');
     });
   eq('só participante, sem nota: pendente nele', faltam(soParticipante([]), 'hospedagem'), ['P']);
   eq('só participante: item sem dono é dele (v1)', faltam(soParticipante([arquivo('HOSPEDAGEM')]), 'hospedagem'), null);
+
+  // Interna sem titular com DOIS participantes (v2): quem absorve é o 1º da lista,
+  // o mesmo bloco que recebe os itens sem dono na medição. Nunca '' — senão a
+  // pendência ficaria sem nenhuma nota capaz de resolvê-la.
+  const semTitularV2 = (attachments: any[]) =>
+    rodar({
+      demandas: so(dem({ instructorId: undefined, tipo: 'interna' })),
+      blocos: [hotel({ instructor_id: 'P1', lodging_mode: null }), hotel({ instructor_id: 'P2', lodging_mode: null, block_order: 1 }), hotel({ block_order: 2 })],
+      participantes: [{ demandId: 'DEM-1', instructorId: 'P1' }, { demandId: 'DEM-1', instructorId: 'P2' }],
+      medicoes: [med(attachments)],
+    });
+  eq('v2 sem titular, sem nota: pendente no 1º da lista (quem absorve)', faltam(semTitularV2([]), 'hospedagem'), ['P1']);
+  eq('v2 sem titular: nota sem dono resolve', faltam(semTitularV2([arquivo('HOSPEDAGEM')]), 'hospedagem'), null);
+  eq('v2 sem titular: nota do 1º da lista resolve', faltam(semTitularV2([arquivo('HOSPEDAGEM', { instructorId: 'P1' })]), 'hospedagem'), null);
 
   // Linha legada de logistic_allocations.
   const legado = [{ demand_id: 'DEM-1', transport_mode: 'CARRO_PROPRIO', lodging_mode: 'PRECISA_HOTEL' }];
@@ -525,6 +585,56 @@ console.log('\n[10] Carga: só fetchers paginados existentes, erro propaga');
     check(`${nome}: ordem estável`, desempate.test(f));
     check(`${nome}: falha não vira lista vazia`, !/catch[\s\S]*?return\s*\[\]/.test(f) && (!/\bcatch\b/.test(f) || /catch[\s\S]*?throw /.test(f)));
   }
+}
+
+/* ========================================================================== */
+console.log('\n[11] Texto do card');
+/* ========================================================================== */
+{
+  const nomes = new Map([['A', 'Ana Souza'], ['B', 'Bruno Reis'], ['C', 'Caio Lima'], ['P', 'Paulo Lima']]);
+  const nomeDe = (id: string) => nomes.get(id);
+  const resumo = (r: NotasFiscaisPendentes<any>, secao: 'hospedagem' | 'locomocao' = 'hospedagem') => {
+    const p = r[secao].find(x => x.demand.id === 'DEM-1');
+    return p ? resumoNotaFiscal(p, nomeDe) : null;
+  };
+
+  eq('titular só, com medição e sem NF na Logística: só o nome, sem dica',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel()], medicoes: [med([])] })), { semNota: 'Sem nota: Ana Souza', dicas: [] });
+
+  const acompanhantes = [{ demandId: 'DEM-1', instructorId: 'C' }];
+  eq('acompanhante sai com o papel; titular só com o nome',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel({ instructor_id: 'A' }), hotel({ instructor_id: 'C' })], acompanhantes, medicoes: [med([])] }))?.semNota,
+    'Sem nota: Ana Souza, Caio Lima (acompanhante)');
+  eq('participante sai com o papel',
+    resumo(rodar({ demandas: so(dem({ tipo: 'interna' })), blocos: [loco({ instructor_id: 'P' })], participantes: [{ demandId: 'DEM-1', instructorId: 'P' }], medicoes: [med([])] }), 'locomocao')?.semNota,
+    'Sem nota: Paulo Lima (participante)');
+
+  const alocacoes = [
+    { id: 'AL-1', demandId: 'DEM-1', instructorId: 'A', startDate: '2026-11-23', endDate: '2026-11-23' },
+    { id: 'AL-2', demandId: 'DEM-1', instructorId: 'B', startDate: '2026-11-24', endDate: '2026-11-24' },
+  ];
+  eq('dois titulares (dividida, cada um com bloco): só os nomes',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel({ instructor_id: 'A' }), hotel({ instructor_id: 'B' })], alocacoes, medicoes: [med([])] }))?.semNota,
+    'Sem nota: Ana Souza, Bruno Reis');
+
+  eq('ninguém no cadastro: "Titular não definido"',
+    resumo(rodar({ demandas: so(dem({ instructorId: undefined, tipo: 'interna' })), blocos: [hotel()], medicoes: [med([])] }))?.semNota,
+    `Sem nota: ${ROTULO_SEM_TITULAR}`);
+  eq('id fora do cadastro de instrutores: rótulo neutro, nunca o id',
+    resumo(rodar({ demandas: so(dem({ instructorId: 'Z' })), blocos: [hotel()], medicoes: [med([])] }))?.semNota,
+    `Sem nota: ${ROTULO_INSTRUTOR_DESCONHECIDO}`);
+
+  eq('sem medição: dica "Medição não aberta"',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel()] }))?.dicas, [DICA_SEM_MEDICAO]);
+  eq('NF só na Logística: a dica do pedido, com o texto exato',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel({ hotel_receipt_urls: ['x.pdf'] })], medicoes: [med([])] }))?.dicas,
+    ['NF anexada na Logística, anexe na Medição']);
+  eq('nome digitado em bloco sem dono: dica, não pessoa',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel({ instructor_id: 'A' }), hotel({ instructor_name: 'Caio Digitado' })], acompanhantes, medicoes: [med([arquivo('HOSPEDAGEM', { instructorId: 'C' })])] })),
+    { semNota: 'Sem nota: Ana Souza', dicas: ['Bloco de logística sem dono: Caio Digitado'] });
+  eq('ordem das dicas: medição, NF na Logística, bloco sem dono',
+    resumo(rodar({ demandas: so(dem()), blocos: [hotel({ instructor_id: 'A', hotel_receipt_urls: ['x.pdf'] }), hotel({ instructor_name: 'Fulano' })], acompanhantes }))?.dicas,
+    [DICA_SEM_MEDICAO, DICA_NF_SO_NA_LOGISTICA, 'Bloco de logística sem dono: Fulano']);
 }
 
 console.log(falhas === 0 ? '\n✅ SMOKE NOTAS FISCAIS: OK' : `\n❌ SMOKE NOTAS FISCAIS: ${falhas} falha(s)`);

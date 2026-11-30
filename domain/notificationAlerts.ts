@@ -7,6 +7,13 @@
  * (logística, evidência, medição). "Gatilho", aqui, é um predicado — e é ele
  * que mora neste módulo.
  *
+ * As duas seções de NOTAS FISCAIS (Hospedagem / Locomoção) também são
+ * recalculadas, mas a regra delas não mora aqui: está em
+ * domain/notasFiscaisPendentes.ts (pendência por pessoa, que precisa da
+ * medição e dos blocos de logística), com carga própria ao abrir a aba
+ * (services/notasFiscaisData.ts). Elas reusam o status calculado e o destino
+ * do clique (`demandListView`) daqui.
+ *
  * Isto foi extraído de `components/Notifications.tsx` para que a regra de cada
  * bloco fosse verificável por execução (scripts/smokeNotificacoesInternas.ts).
  * Enquanto vivia dentro de `useMemo`s do componente, a única forma de saber se

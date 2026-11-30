@@ -1,9 +1,16 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useApp } from '../App';
 import {
   Bell, FileText, AlertTriangle, DollarSign, Ban,
-  ChevronDown, ChevronUp, ExternalLink
+  ChevronDown, ChevronUp, ExternalLink, BedDouble, Car,
 } from 'lucide-react';
+import type { Demand } from '../types';
+import { loadNotasFiscaisData, type NotasFiscaisData } from '../services/notasFiscaisData';
+import {
+  notasFiscaisPendentes,
+  resumoNotaFiscal,
+  type NotaFiscalPendente,
+} from '../domain/notasFiscaisPendentes';
 import { calculateDemandStatus } from '../domain/demandStatus';
 import { getDemandTitle, getDemandCompanyLabel, isInternalDemand } from '../domain/demandLabel';
 import {
@@ -170,7 +177,7 @@ const InternaBadge: React.FC<{ demand?: any }> = ({ demand }) => {
 const Notifications: React.FC = () => {
   const {
     demands, companies, trainings, measurements, getEvidenceAutoStatus,
-    setCurrentView, setNotificationTarget, logisticAllocations,
+    setCurrentView, setNotificationTarget, logisticAllocations, instructors,
   } = useApp();
 
   const normId = (v: any) => String(v ?? '').trim().replace(/^#/, '');
@@ -181,6 +188,50 @@ const Notifications: React.FC = () => {
   const [expandedBlocks, setExpandedBlocks] = useState<Record<string, boolean>>({});
   const toggleBlock = (key: string) =>
     setExpandedBlocks(prev => ({ ...prev, [key]: !prev[key] }));
+
+  /**
+   * Carga própria das seções de notas fiscais (services/notasFiscaisData.ts).
+   * Busca ao abrir a aba e no "Atualizar" do aviso de erro. Falha vira aviso
+   * no card, nunca lista vazia: `nfData` fica `null` e as seções não somam no
+   * total do topo.
+   *
+   * `nfPedido` descarta resposta velha: a de um pedido anterior ao último
+   * "Atualizar" e a que chega depois de a aba ser fechada.
+   */
+  const [nfData, setNfData] = useState<NotasFiscaisData | null>(null);
+  const [nfErro, setNfErro] = useState<string | null>(null);
+  const [nfCarregando, setNfCarregando] = useState(true);
+  const nfPedido = useRef(0);
+
+  const carregarNotasFiscais = useCallback(async () => {
+    const pedido = ++nfPedido.current;
+    setNfCarregando(true);
+    setNfErro(null);
+    try {
+      const data = await loadNotasFiscaisData();
+      if (pedido !== nfPedido.current) return;
+      setNfData(data);
+    } catch (e: any) {
+      if (pedido !== nfPedido.current) return;
+      console.error('[Notificações] falha ao carregar notas fiscais:', e);
+      setNfData(null);
+      setNfErro(`Falha ao carregar medições e logística: ${String(e?.message ?? e ?? 'erro desconhecido')}`);
+    } finally {
+      if (pedido === nfPedido.current) setNfCarregando(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    carregarNotasFiscais();
+    return () => {
+      nfPedido.current++;
+    };
+  }, [carregarNotasFiscais]);
+
+  const nomeInstrutor = useMemo(
+    () => new Map(instructors.map(i => [i.id, i.name] as const)),
+    [instructors]
+  );
 
   // Mesmos builders de Logística, Controle Logístico, Medição e Agenda. Numa
   // demanda interna o "treinamento" é `categoria — descrição` e a empresa vira
@@ -247,7 +298,8 @@ const Notifications: React.FC = () => {
 
   /**
    * Contexto de alerta de cada demanda, resolvido UMA vez por render e
-   * reaproveitado pelos 4 blocos. Antes cada bloco recalculava status e
+   * reaproveitado pelos 4 blocos e pelas seções de notas fiscais (o status
+   * calculado). Antes cada bloco recalculava status e
    * modalidade por conta própria; o de medição ainda varria `measurements`
    * com um `find` por demanda.
    *
@@ -338,7 +390,32 @@ const Notifications: React.FC = () => {
     demands.filter(d => d.status === 'CANCELADA').sort(sortByUrgency),
   [demands]);
 
-  const totalAlerts = pendingLogistics.length + pendingEvidences.length + noInstructorDemands.length + noMeasurementDemands.length;
+  /**
+   * Notas fiscais: Hospedagem / Locomoção. A regra está em
+   * domain/notasFiscaisPendentes (npm run smoke:notas-fiscais); aqui só entram
+   * o status calculado de cada demanda (o MESMO dos outros blocos) e a carga
+   * própria. `null` enquanto carrega ou quando a carga falhou.
+   */
+  type NotaFiscalItem = NotaFiscalPendente<Demand> & { id: string };
+  const notasFiscais = useMemo<{ hospedagem: NotaFiscalItem[]; locomocao: NotaFiscalItem[] } | null>(() => {
+    if (!nfData) return null;
+    const r = notasFiscaisPendentes<Demand>({
+      ...nfData,
+      demandas: alertContexts.map(ctx => ({ demand: ctx.demand as Demand, status: ctx.status })),
+    });
+    const ordenar = (lista: NotaFiscalPendente<Demand>[]): NotaFiscalItem[] =>
+      [...lista]
+        .sort((a, b) => sortByUrgency(a.demand, b.demand))
+        .map(p => ({ ...p, id: p.demand.id }));
+    return { hospedagem: ordenar(r.hospedagem), locomocao: ordenar(r.locomocao) };
+  }, [nfData, alertContexts]);
+
+  // As seções de notas fiscais só somam quando carregaram sem erro.
+  const totalNotasFiscais = notasFiscais
+    ? notasFiscais.hospedagem.length + notasFiscais.locomocao.length
+    : 0;
+
+  const totalAlerts = pendingLogistics.length + pendingEvidences.length + noInstructorDemands.length + noMeasurementDemands.length + totalNotasFiscais;
 
   // --- Navegação ao clicar numa demanda ---
   type TargetView = 'logistics-control' | 'evidences' | 'demands' | 'internal-demands' | 'measurement';
@@ -387,6 +464,68 @@ const Notifications: React.FC = () => {
       </div>
     </button>
   );
+
+  // --- Notas fiscais: quem falta e as dicas, abaixo do período ---
+  // Estas linhas QUEBRAM em vez de truncar: são a informação do card (quem
+  // está sem nota, e a dica de onde anexar). Com `truncate`, numa tela de
+  // 1280–1366px a terceira pessoa e o fim da dica sumiam atrás do "…".
+  const detalheNotaFiscal = (p: NotaFiscalPendente<Demand>) => {
+    const r = resumoNotaFiscal(p, id => nomeInstrutor.get(id));
+    return (
+      <>
+        <p className="text-[9px] font-black text-slate-600 break-words">{r.semNota}</p>
+        {r.dicas.map(dica => (
+          <p key={dica} className="text-[9px] font-bold text-amber-600 break-words">{dica}</p>
+        ))}
+      </>
+    );
+  };
+
+  const secaoNotasFiscais = (cfg: {
+    chave: string;
+    titulo: string;
+    lista: NotaFiscalItem[];
+    icon: React.ElementType;
+    accent: string;
+    iconBg: string;
+    iconColor: string;
+    badgeClass: string;
+    rowBadgeCls: string;
+  }) => {
+    const n = cfg.lista.length;
+    const pessoas = cfg.lista.reduce((soma, p) => soma + p.pessoas.length, 0);
+    return (
+      <AlertCard
+        title={cfg.titulo}
+        subtitle={`${n} demanda${n !== 1 ? 's' : ''} concluída${n !== 1 ? 's' : ''} · ${pessoas} pessoa${pessoas !== 1 ? 's' : ''} sem nota fiscal na medição`}
+        count={n}
+        accentColor={
+          nfCarregando ? 'border-l-slate-300'
+            : nfErro ? 'border-l-red-400'
+              : n > 0 ? cfg.accent : 'border-l-emerald-400'
+        }
+        icon={cfg.icon}
+        iconBg={cfg.iconBg}
+        iconColor={cfg.iconColor}
+        badgeClass={cfg.badgeClass}
+        items={cfg.lista}
+        loading={nfCarregando}
+        erro={nfErro}
+        onRetry={carregarNotasFiscais}
+        isExpanded={expandedBlocks[cfg.chave] ?? false}
+        onToggle={() => toggleBlock(cfg.chave)}
+        renderItem={(p: NotaFiscalItem) => (
+          <DemandRow
+            d={p.demand}
+            badge="PENDENTE"
+            badgeCls={cfg.rowBadgeCls}
+            targetView={demandListView(p.demand)}
+            detalhe={detalheNotaFiscal(p)}
+          />
+        )}
+      />
+    );
+  };
 
 
   return (
@@ -525,6 +664,31 @@ const Notifications: React.FC = () => {
           />
         )}
       />
+
+      {/* --- Notas fiscais: Hospedagem / Locomoção (carga própria) --- */}
+      {secaoNotasFiscais({
+        chave: 'nf-hospedagem',
+        titulo: 'Notas fiscais: Hospedagem',
+        lista: notasFiscais?.hospedagem ?? [],
+        icon: BedDouble,
+        accent: 'border-l-teal-400',
+        iconBg: 'bg-teal-50',
+        iconColor: 'text-teal-500',
+        badgeClass: 'bg-teal-100 text-teal-700',
+        rowBadgeCls: 'bg-teal-100 text-teal-600',
+      })}
+
+      {secaoNotasFiscais({
+        chave: 'nf-locomocao',
+        titulo: 'Notas fiscais: Locomoção',
+        lista: notasFiscais?.locomocao ?? [],
+        icon: Car,
+        accent: 'border-l-sky-400',
+        iconBg: 'bg-sky-50',
+        iconColor: 'text-sky-500',
+        badgeClass: 'bg-sky-100 text-sky-700',
+        rowBadgeCls: 'bg-sky-100 text-sky-600',
+      })}
 
       {/* --- Bloco 5: Demandas Canceladas --- */}
       {cancelledDemands.length > 0 && (

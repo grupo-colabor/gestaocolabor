@@ -409,3 +409,60 @@ export function notasFiscaisPendentes<D extends NotaFiscalDemandLike>(
 
   return out;
 }
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * TEXTO DO CARD — o que a linha da demanda mostra abaixo do período
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+/** Quem falta numa demanda sem ninguém no cadastro (instructorId ''). */
+export const ROTULO_SEM_TITULAR = 'Titular não definido';
+
+/** Id que não está mais em `instructors` (cadastro apagado). */
+export const ROTULO_INSTRUTOR_DESCONHECIDO = 'Instrutor não encontrado';
+
+/** Dica do card quando a demanda não tem linha de medição. */
+export const DICA_SEM_MEDICAO = 'Medição não aberta';
+
+/** Prefixo da dica com os nomes digitados nos blocos sem dono. */
+export const DICA_BLOCO_SEM_DONO = 'Bloco de logística sem dono:';
+
+const PAPEL_ROTULO: Record<MeasurementRole, string> = {
+  TITULAR: 'titular',
+  PARTICIPANTE: 'participante',
+  ACOMPANHANTE: 'acompanhante',
+};
+
+export interface ResumoNotaFiscal {
+  /** "Sem nota: Ana Souza, Caio Lima (acompanhante)". */
+  semNota: string;
+  /** Dicas, na ordem em que o card as mostra. Vazio = nenhuma. */
+  dicas: string[];
+}
+
+/**
+ * O texto de uma demanda pendente. `nomeDe` resolve o nome pelo id (o
+ * cadastro de instrutores vem do contexto da tela).
+ *
+ * O papel só aparece para quem não é titular: numa demanda dividida os dois
+ * titulares saem só com o nome, como no resto do app. O nome digitado num
+ * bloco sem dono aparece como dica, nunca como a pessoa que falta — ele não
+ * é vínculo (ver o cabeçalho deste módulo).
+ */
+export function resumoNotaFiscal(
+  p: NotaFiscalPendente<any>,
+  nomeDe: (instructorId: string) => string | null | undefined
+): ResumoNotaFiscal {
+  const nomes = p.pessoas.map(x => {
+    if (!x.instructorId) return ROTULO_SEM_TITULAR;
+    const nome = String(nomeDe(x.instructorId) ?? '').trim() || ROTULO_INSTRUTOR_DESCONHECIDO;
+    return x.papel && x.papel !== 'TITULAR' ? `${nome} (${PAPEL_ROTULO[x.papel]})` : nome;
+  });
+
+  const dicas: string[] = [];
+  if (p.semMedicao) dicas.push(DICA_SEM_MEDICAO);
+  if (p.pessoas.some(x => x.nfNaLogistica)) dicas.push(DICA_NF_SO_NA_LOGISTICA);
+  const digitados = [...new Set(p.pessoas.flatMap(x => x.nomesDigitados))];
+  if (digitados.length > 0) dicas.push(`${DICA_BLOCO_SEM_DONO} ${digitados.join(', ')}`);
+
+  return { semNota: `Sem nota: ${nomes.join(', ')}`, dicas };
+}

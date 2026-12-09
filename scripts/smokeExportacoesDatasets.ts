@@ -125,7 +125,10 @@ export function runDatasetChecks(t: SmokeTools): number {
   };
 
   // M5 — demanda FUTURA (não concluída) com medição já aberta.
-  const D_FUT = demandaCliente({ id: 'DEM-103', startDate: '2026-12-01T08:00', endDate: '2026-12-02T17:00' });
+  // Data bem adiante de propósito: a elegibilidade de pagamento lê o relógio
+  // REAL (não o `now` injetado), então uma data "futura" próxima vence — com
+  // 2026-12-01 este caso passou a falhar sozinho em dezembro/2026.
+  const D_FUT = demandaCliente({ id: 'DEM-103', startDate: '2099-12-01T08:00', endDate: '2099-12-02T17:00' });
   const M5: any = {
     id: 'MEA-DEM-103', demandId: 'DEM-103', status: 'NAO_INICIADA', updatedAt: '',
     expenses: { classHours: 16, hourRate: 100 },
@@ -150,7 +153,7 @@ export function runDatasetChecks(t: SmokeTools): number {
     { id: 'A2', demandId: 'DEM-100', instructorId: 'INS-2', startDate: '2026-08-11T08:00', endDate: '2026-08-11T17:00' },
     { id: 'A3', demandId: 'DEM-101', instructorId: 'INS-T', startDate: '2026-08-10T08:00', endDate: '2026-08-11T17:00' },
     { id: 'A4', demandId: 'DEM-102', instructorId: 'INS-T', startDate: '2026-08-10T08:00', endDate: '2026-08-11T17:00' },
-    { id: 'A5', demandId: 'DEM-103', instructorId: 'INS-T', startDate: '2026-12-01T08:00', endDate: '2026-12-02T17:00' },
+    { id: 'A5', demandId: 'DEM-103', instructorId: 'INS-T', startDate: '2099-12-01T08:00', endDate: '2099-12-02T17:00' },
   ];
   const participants: any[] = [{ id: 'P1', demandId: 'DEM-900', instructorId: 'INS-2', startDate: null, endDate: null }];
   const companions: any[] = [

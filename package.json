@@ -28,6 +28,7 @@
     "smoke:layout-despesa": "esbuild scripts/smokeLayoutDespesa.ts --bundle --platform=node --format=cjs --external:playwright --external:esbuild --outfile=node_modules/.cache/smoke-layout-despesa.cjs --log-level=error && node node_modules/.cache/smoke-layout-despesa.cjs",
     "smoke:grade-paginacao": "esbuild scripts/smokeGradePaginacao.tsx --bundle --platform=node --format=cjs --jsx=automatic --outfile=node_modules/.cache/smoke-grade-paginacao.cjs --log-level=error && node node_modules/.cache/smoke-grade-paginacao.cjs",
     "reconcile:exportacoes": "node scripts/runReconcileExportacoes.cjs",
+    "import:vale-2027": "node scripts/runImportVale2027.cjs",
     "smoke:modelos-medicao": "esbuild scripts/smokeModelosMedicao.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/smoke-modelos-medicao.cjs --log-level=error && node node_modules/.cache/smoke-modelos-medicao.cjs",
     "smoke:acompanhantes": "esbuild scripts/smokeAcompanhantes.tsx --bundle --platform=node --format=cjs --jsx=automatic --outfile=node_modules/.cache/smoke-acompanhantes.cjs --log-level=error && node node_modules/.cache/smoke-acompanhantes.cjs",
     "smoke:nao-reembolsaveis": "esbuild scripts/smokeNaoReembolsaveis.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/smoke-nao-reembolsaveis.cjs --log-level=error && node node_modules/.cache/smoke-nao-reembolsaveis.cjs",
@@ -36,7 +37,8 @@
     "smoke:valor-monetario": "esbuild scripts/smokeValorMonetario.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/smoke-valor-monetario.cjs --log-level=error && node node_modules/.cache/smoke-valor-monetario.cjs",
     "smoke:medicao-vale-tela": "esbuild scripts/smokeMedicaoValeTela.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-medicao-vale-tela.cjs --log-level=error && node node_modules/.cache/smoke-medicao-vale-tela.cjs",
     "smoke:notas-fiscais": "esbuild scripts/smokeNotasFiscais.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/smoke-notas-fiscais.cjs --log-level=error && node node_modules/.cache/smoke-notas-fiscais.cjs",
-    "smoke:notas-fiscais-tela": "esbuild scripts/smokeNotasFiscaisTela.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-notas-fiscais-tela.cjs --log-level=error && node node_modules/.cache/smoke-notas-fiscais-tela.cjs"
+    "smoke:notas-fiscais-tela": "esbuild scripts/smokeNotasFiscaisTela.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-notas-fiscais-tela.cjs --log-level=error && node node_modules/.cache/smoke-notas-fiscais-tela.cjs",
+    "smoke:import-vale-2027": "esbuild scripts/smokeImportVale2027.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-import-vale-2027.cjs --log-level=error && node node_modules/.cache/smoke-import-vale-2027.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",

@@ -35,7 +35,7 @@ import { createHash } from 'crypto';
 import { isDeepStrictEqual } from 'util';
 import { transformSync } from 'esbuild';
 import { requiresLogistics } from '../domain/modalityRules';
-import { findLocationAssociation } from '../domain/locationCorridor';
+import { findLocationAssociation, grafiaDoCadastro } from '../domain/locationCorridor';
 import { isNightDemand } from '../domain/demandDays';
 import {
   DEFAULT_END_TIME,
@@ -63,7 +63,12 @@ let falhas = 0;
 const DIGITAIS = {
   addDemand: '53e3cbecb28106fb',
   handleOpenCreate: '674e66758fd1081f',
-  handleSave: '16d54632d5a76ccb',
+  /**
+   * 17/12/2026: era '16d54632d5a76ccb'. Mudou só a grafia do Local (grafiaDoCadastro
+   * antes das barreiras, o aviso de local alterado e `trainingLocal: localGravado`).
+   * Revisado: para a importação nada muda — ver [2b].
+   */
+  handleSave: '4bfcb02c35027a46',
   /** O botão Excluir do app, que o --undo imita (guarda de concluída, texto da auditoria, marca na trilha). */
   handleDeleteDemand: 'd636a78638308aca',
   setFormDemand: 30,
@@ -316,8 +321,13 @@ async function main() {
     recDatas && `${recDatas}\nreturn { handleDateChange, handleTimeChange };`);
   const recValid = recortar(demandsSrc, 'isFormValid', 'const isFormValid = useMemo(() => {', '}, [formDemand, localInvalido, isValeSelected]);');
   const fValid = compilar('isFormValid', ['useMemo', 'formDemand', 'localInvalido', 'isValeSelected'], recValid && `${recValid}\nreturn isFormValid;`);
+  // Desde 17/12/2026 o Salvar grava a GRAFIA DO CADASTRO no Local (smoke:grafia-local):
+  // `localGravado` é calculado antes das barreiras do handleSave e lido pelo sanitizedDemand.
+  const recLocalGravado = recortar(demandsSrc, 'handleSave: grafia do Local', 'const localGravado = grafiaDoCadastro(', '\n  });');
+  const fLocalGravado = compilar('handleSave: grafia do Local', ['grafiaDoCadastro', 'formDemand', 'locationAssociations', 'operationalBases'],
+    recLocalGravado && `${recLocalGravado}\nreturn localGravado;`);
   const recSanitized = recortar(demandsSrc, 'handleSave: sanitizedDemand', "let derivedStart = formDemand.startDate || '';", 'let demandId = (formDemand.id || sanitizedDemand.id)', { incluirFim: false });
-  const fSanitized = compilar('handleSave: sanitizedDemand', ['formDemand', 'requiresLogistics', 'setResourceError', 'setTimeout'],
+  const fSanitized = compilar('handleSave: sanitizedDemand', ['formDemand', 'requiresLogistics', 'setResourceError', 'setTimeout', 'localGravado'],
     recSanitized && `${recSanitized}\nreturn sanitizedDemand;`);
   const recAudCriar = recortar(demandsSrc, 'handleSave: auditoria da criação', 'const auditoria = await logAction({', '\n      });', { depoisDe: 'const created = await addDemand(sanitizedDemand);' });
   const fAudCriar = compilar('handleSave: auditoria da criação', ['logAction', 'sanitizedDemand', 'getCompanyName', 'getTrainingName', 'formatDateTime'],
@@ -356,9 +366,27 @@ async function main() {
 
   const tudoCompilou = [
     fMapDemandToDb, fSanitizeHybrid, fRegions, fMapTraining, fMapCompany, fAddDemand, fGenerateId, fInitial, fLocal, fDatas,
-    fValid, fSanitized, fAudCriar, fAudExcluir, fLogistica, fEmpresa, fTreino, fEfeito,
+    fValid, fLocalGravado, fSanitized, fAudCriar, fAudExcluir, fLogistica, fEmpresa, fTreino, fEfeito,
   ].every(Boolean);
-  check('18 peças do formulário recortadas e compiladas', tudoCompilou, AVISO);
+  check('19 peças do formulário recortadas e compiladas', tudoCompilou, AVISO);
+
+  // [2b] GRAFIA DO CADASTRO (17/12/2026). O Salvar do app passou a trocar o Local
+  // digitado pela grafia do cadastro quando eles casam sem caixa/acento/espaço. A cópia
+  // (montarSanitizedDemand) NÃO repete isso de propósito: o fluxo só grava `assoc.local`
+  // — a grafia EXATA de uma associação —, e para ela a função devolve o próprio texto,
+  // qualquer que seja a lista de Locais de Treinamento do banco. Se o fluxo um dia gravar
+  // outro texto, a primeira guarda cai e a cópia precisa ganhar a regra.
+  if (fLocalGravado) {
+    check('fonte: o fluxo da importação grava a grafia da associação (assoc.local)',
+      ler('scripts/importVale2027Fluxo.ts').includes('localGravado = assoc.local;'), AVISO);
+    const doCliente = ASSOCS.filter(a => a.contexto === 'cliente');
+    const hostis = { locaisTreinamento: doCliente.map(a => a.local.toUpperCase()).concat(['carajas', 'CAUE']) };
+    const lg = (local: string, bases: any) => fLocalGravado(grafiaDoCadastro, { trainingLocal: local }, doCliente, bases);
+    check('o Salvar do app mantém a grafia de cada associação, mesmo com quase-homônimos nos Locais',
+      doCliente.every(a => lg(a.local, hostis) === a.local && lg(a.local, { locaisTreinamento: [] }) === a.local));
+    // E a regra está mesmo ligada no app (senão a guarda acima não provaria nada):
+    eq('o Salvar do app troca "carajas" pela grafia da associação', lg('carajas', { locaisTreinamento: [] }), 'Carajás');
+  }
 
   // Guardas literais: o que a cópia assume e não dá para executar isolado.
   {
@@ -563,7 +591,11 @@ async function main() {
       isFormValid: (form: any, localInvalido: string | null, isVale: boolean): boolean => fValid!(useMemo, form, localInvalido, isVale),
       sanitized(form: any): { ok: true; sanitizedDemand: any } | { ok: false; motivo: string } {
         let erro: string | null = null;
-        const s = fSanitized!(form, requiresLogistics, (m: string | null) => { if (m) erro = m; }, () => 0);
+        // A grafia do Local como o handleSave real a calcula: associações de cliente do
+        // fixture; Locais de Treinamento vazios (a importação não os lê — e o Local dela
+        // já é a grafia EXATA de uma associação, que vence qualquer lista; ver [2b]).
+        const localGravado = fLocalGravado!(grafiaDoCadastro, form, ASSOCS.filter(a => a.contexto === 'cliente'), { locaisTreinamento: [] });
+        const s = fSanitized!(form, requiresLogistics, (m: string | null) => { if (m) erro = m; }, () => 0, localGravado);
         return s ? { ok: true, sanitizedDemand: s } : { ok: false, motivo: erro ?? '(sem mensagem)' };
       },
       linhaDemands: (d: any, id: string, seq: number) => fAddDemand!(fSanitizeHybrid!(useCallback), fMapDemandToDb!(useCallback), d, id, seq),

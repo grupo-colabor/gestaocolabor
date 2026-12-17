@@ -125,7 +125,7 @@ import {
   type LogisticBlockRow
 } from '../services/logistics';
 import { fetchLocationAssociations, type LocationAssociation } from '../services/locationAssociations';
-import { findLocationAssociation } from '../domain/locationCorridor';
+import { findLocationAssociation, grafiaDoCadastro } from '../domain/locationCorridor';
 import {
   buildDemandTextContent,
   downloadDemandWord,
@@ -1524,6 +1524,15 @@ const handleSave = async () => {
   // ⛔ trava clique duplo
   if (isSaving) return;
 
+  // O Local como vai para o banco: digitado que casa com o cadastro (caixa,
+  // acento e espaço fora) grava a GRAFIA DO CADASTRO — "mutuca" vira "Mutuca"
+  // e não abre um local novo nos filtros. As mesmas duas listas do datalist;
+  // Associações vencem no desempate (domain/locationCorridor.ts).
+  const localGravado = grafiaDoCadastro(formDemand.trainingLocal || '', {
+    associacoes: locationAssociations.map(a => a.local),
+    locais: operationalBases.locaisTreinamento ?? [],
+  });
+
   // Aviso de data alterada com instrutor alocado (apenas no EDIT)
   if (!bypassDateWarning.current && modalMode === 'EDIT') {
     const alocacoesVinculadas = instructorAllocations.filter(a => a.demandId === formDemand.id);
@@ -1543,7 +1552,8 @@ const handleSave = async () => {
     const dataAlterou =
       formDemand.startDate?.slice(0, 10) !== activeDemand?.startDate?.slice(0, 10) ||
       formDemand.endDate?.slice(0, 10) !== activeDemand?.endDate?.slice(0, 10);
-    const localAlterou = (formDemand.trainingLocal ?? '') !== (activeDemand?.trainingLocal ?? '');
+    // Compara o que VAI SER gravado: "MUTUCA" digitado sobre "Mutuca" não é troca de local.
+    const localAlterou = localGravado.trim() !== (activeDemand?.trainingLocal ?? '').trim();
     if (alocacoesVinculadas.length > 0 && localAlterou && !dataAlterou) {
       setConfirmLocalChange(true);
       return;
@@ -1597,7 +1607,7 @@ const handleSave = async () => {
 
       // O local NÃO é mais zerado nas modalidades sem logística: o online passou
       // a aceitar local real (ou 'N/A' explícito). Segue opcional na validação.
-      trainingLocal: formDemand.trainingLocal || '',
+      trainingLocal: localGravado,
       regionId: formDemand.regionId || '',
 
       logisticsTransport:

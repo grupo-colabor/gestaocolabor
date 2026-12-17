@@ -275,9 +275,15 @@ console.log('\n— GUARDAS DE FONTE (as reproduções acima ainda batem com o c�
   const app = ler('App.tsx');
   const calendar = ler('components/CalendarView.tsx');
 
+  // Desde 17/12/2026 o save grava a GRAFIA DO CADASTRO (smoke:grafia-local):
+  // `localGravado` sai de `grafiaDoCadastro(formDemand.trainingLocal || '', …)`
+  // — sem cadastro que case, é o mesmo `trainingLocal || ''` reproduzido em
+  // `sanitizeNovo`. Continua sem gate por modalidade.
   check(
     'Demands: sanitize do save não gateia mais por modalidade',
-    demands.includes("trainingLocal: formDemand.trainingLocal || '',")
+    demands.includes('trainingLocal: localGravado,') &&
+      demands.includes("const localGravado = grafiaDoCadastro(formDemand.trainingLocal || '', {") &&
+      !/localGravado\s*=\s*!?requiresLogistics/.test(demands)
   );
   check(
     'Demands: input do Local não está mais disabled por modalidade',

@@ -90,6 +90,7 @@ import {
   upsertLogisticBlocks,
 } from '../services/logistics';
 import { fetchLocationAssociations, type LocationAssociation } from '../services/locationAssociations';
+import { acharLocalPorNome, grafiaDoCadastro } from '../domain/locationCorridor';
 
 import DataViewField from './demand-form/DataViewField';
 import LogisticaLocomocaoSection, { emptyLocomocaoBlock } from './demand-form/LogisticaLocomocaoSection';
@@ -520,7 +521,10 @@ const InternalDemands: React.FC = () => {
 
   const handleTrainingLocalChange = (value: string) => {
     const isNA = value === 'N/A';
-    const assoc = value && !isNA ? locationAssociations.find(a => a.local === value) : null;
+    // A mesma comparação do formulário de cliente e do Salvar (exato primeiro,
+    // depois sem caixa, acento e espaço repetido): "brucutu" preenche o
+    // corredor de "Brucutu". Era `a.local === value` (17/12/2026).
+    const assoc = value && !isNA ? acharLocalPorNome<LocationAssociation>(value, locationAssociations, a => a.local) : null;
     const region = assoc ? regions.find(r => r.name === assoc.regiao) : null;
 
     const newAutoFilled = new Set<string>();
@@ -805,7 +809,13 @@ const InternalDemands: React.FC = () => {
         practiceStartDate: null as any,
         practiceEndDate: null as any,
 
-        trainingLocal: formDemand.trainingLocal || '',
+        // Grafia do cadastro quando o digitado casa (domain/locationCorridor.ts):
+        // as associações 'interna' (que preenchem corredor) vencem os Locais
+        // de Demanda Interna no desempate. Sem par, fica como digitado.
+        trainingLocal: grafiaDoCadastro(formDemand.trainingLocal || '', {
+          associacoes: locationAssociations.map(a => a.local),
+          locais: operationalBases.locaisDemandasInternas ?? [],
+        }),
         regionId: formDemand.regionId || '',
 
         logisticsTransport: formDemand.logisticsTransport ?? null,

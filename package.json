@@ -38,7 +38,8 @@
     "smoke:medicao-vale-tela": "esbuild scripts/smokeMedicaoValeTela.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-medicao-vale-tela.cjs --log-level=error && node node_modules/.cache/smoke-medicao-vale-tela.cjs",
     "smoke:notas-fiscais": "esbuild scripts/smokeNotasFiscais.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/smoke-notas-fiscais.cjs --log-level=error && node node_modules/.cache/smoke-notas-fiscais.cjs",
     "smoke:notas-fiscais-tela": "esbuild scripts/smokeNotasFiscaisTela.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-notas-fiscais-tela.cjs --log-level=error && node node_modules/.cache/smoke-notas-fiscais-tela.cjs",
-    "smoke:import-vale-2027": "esbuild scripts/smokeImportVale2027.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-import-vale-2027.cjs --log-level=error && node node_modules/.cache/smoke-import-vale-2027.cjs"
+    "smoke:import-vale-2027": "esbuild scripts/smokeImportVale2027.ts --bundle --platform=node --format=cjs --external:esbuild --outfile=node_modules/.cache/smoke-import-vale-2027.cjs --log-level=error && node node_modules/.cache/smoke-import-vale-2027.cjs",
+    "smoke:grafia-local": "esbuild scripts/smokeGrafiaLocal.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/smoke-grafia-local.cjs --log-level=error && node node_modules/.cache/smoke-grafia-local.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",

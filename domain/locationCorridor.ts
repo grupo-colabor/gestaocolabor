@@ -55,6 +55,26 @@ export function normalizeLocationName(s: string): string {
 const doCliente = (a: LocationAssociationLike): boolean => !a.contexto || a.contexto === 'cliente';
 
 /**
+ * A COMPARAÇÃO de nome de local, uma só: exato primeiro, normalizado depois
+ * (caixa, acento e espaço repetido fora). Vazio e 'N/A' nunca casam — 'N/A' é
+ * o valor de "sem local", não um lugar. Devolve o primeiro item que casa, na
+ * ordem da lista.
+ *
+ * É ela que `findLocationAssociation` (cliente), `grafiaDoCadastro` (Salvar
+ * dos dois formulários) e a cascata do formulário de interna usam — quem
+ * precisa casar nome de local chama esta, não um `find` próprio. Extraída de
+ * `findLocationAssociation` em 17/12/2026 sem mudar uma vírgula da regra.
+ */
+export function acharLocalPorNome<T>(texto: string, itens: T[], nomeDe: (item: T) => string): T | null {
+  const bruto = String(texto ?? '').trim();
+  if (!bruto || bruto === 'N/A') return null;
+  const exato = itens.find(i => String(nomeDe(i) ?? '').trim() === bruto);
+  if (exato !== undefined) return exato;
+  const chave = normalizeLocationName(bruto);
+  return itens.find(i => normalizeLocationName(nomeDe(i)) === chave) ?? null;
+}
+
+/**
  * A associação do local, ou null. Exato primeiro, normalizado depois — ver o
  * cabeçalho. 'N/A' nunca casa: é o valor de "sem local", não um lugar.
  */
@@ -62,13 +82,46 @@ export function findLocationAssociation<A extends LocationAssociationLike>(
   local: string,
   associacoes: A[]
 ): A | null {
-  const bruto = String(local ?? '').trim();
-  if (!bruto || bruto === 'N/A') return null;
-  const doConjunto = associacoes.filter(doCliente);
-  const exato = doConjunto.find(a => String(a.local ?? '').trim() === bruto);
-  if (exato) return exato;
-  const chave = normalizeLocationName(bruto);
-  return doConjunto.find(a => normalizeLocationName(a.local) === chave) ?? null;
+  return acharLocalPorNome(local, associacoes.filter(doCliente), a => a.local);
+}
+
+/**
+ * GRAFIA DO CADASTRO — o que o Salvar das demandas grava em `training_local`.
+ *
+ * O campo é texto livre com sugestões; "mutuca" digitado virava um local
+ * separado de "Mutuca" nos filtros de Exportações, Dashboard e Demandas, que
+ * montam a lista a partir do texto gravado. Aqui:
+ *
+ *   • vazio e 'N/A' voltam como vieram;
+ *   • texto que casa com um item do cadastro (a comparação de
+ *     `acharLocalPorNome`: caixa, acento e espaço repetido fora, exato
+ *     primeiro) volta com a grafia do CADASTRO;
+ *   • texto que não casa com nada volta como veio — não é bloqueado. O espaço
+ *     das pontas já sai na gravação (`mapDemandToDb`).
+ *
+ * DESEMPATE (decisão de 17/12/2026): as ASSOCIAÇÕES vencem os LOCAIS — são
+ * elas que preenchem corredor/UF/região. Exato em qualquer das duas listas
+ * vence o normalizado de ambas. Em produção (17/12/2026) não há grafia
+ * conflitante entre as duas; a regra é só desempate, presa no smoke.
+ *
+ * Só os dois formulários chamam isto, no Salvar. Agenda, alocação, logística
+ * e medição regravam a demanda sem tocar no local — pôr a regra na gravação
+ * genérica corrigiria demanda antiga sem ninguém ver.
+ */
+export function grafiaDoCadastro(
+  texto: string,
+  cadastro: { associacoes?: string[]; locais?: string[] }
+): string {
+  const bruto = String(texto ?? '').trim();
+  if (!bruto || bruto === 'N/A') return texto;
+  const associacoes = cadastro.associacoes ?? [];
+  const locais = cadastro.locais ?? [];
+  const nome = (s: string) => s;
+  // Exato em QUALQUER lista vence o normalizado: um local com grafia própria
+  // no cadastro nunca é trocado pelo quase-homônimo da outra lista.
+  if ([...associacoes, ...locais].some(s => String(s ?? '').trim() === bruto)) return bruto;
+  const achado = acharLocalPorNome(bruto, associacoes, nome) ?? acharLocalPorNome(bruto, locais, nome);
+  return achado !== null ? String(achado).trim() : texto;
 }
 
 /** O corredor associado ao local, ou '' quando o local não está no cadastro. */

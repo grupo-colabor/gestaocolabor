@@ -1,0 +1,1000 @@
+{
+  "base": {
+    "turmas": {
+      "colunas": ["A:anexo","B:idTurma","C:treinamento","D:local","E:dataInicio","F:dataFim","G:horarioInicio","H:horarioFim","I:cargaHoraria","J:precoHH","K:valorTotal","L:locacao","M:combustivel","N:alimentacao","O:hospedagem","P:outros","Q:pctDespesa","R:valorTotalDespesas","S:consultor","T:observacao"],
+      "linhas": [
+        [{"v":1,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-100","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I2*J2","h":false,"fmt":"currency","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":false},{"v":45,"f":null,"h":false,"fmt":"currency","e":true},{"v":50,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false},{"v":25,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L2:P2)+(SUM(L2:P2)*Q2)","h":false,"fmt":"currency","e":false},{"v":"Titular / Segundo","f":null,"h":false,"fmt":"text","e":false},{"v":"Turma extra","f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":2,"f":null,"h":false,"fmt":"integer","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":150,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I3*J3","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L3:P3)+(SUM(L3:P3)*Q3)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":3,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-105","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I4*J4","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L4:P4)+(SUM(L4:P4)*Q4)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-102","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Presencial","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-20","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-22","f":null,"h":false,"fmt":"date","e":false},{"v":"13:00","f":null,"h":false,"fmt":"time","e":false},{"v":"18:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":null,"f":null,"h":true,"fmt":"currency","e":true},{"v":null,"f":"I5*J5","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L5:P5)+(SUM(L5:P5)*Q5)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-102","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Online","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-20","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-22","f":null,"h":false,"fmt":"date","e":false},{"v":"13:00","f":null,"h":false,"fmt":"time","e":false},{"v":"18:00","f":null,"h":false,"fmt":"time","e":false},{"v":32,"f":null,"h":false,"fmt":"hours","e":false},{"v":null,"f":null,"h":true,"fmt":"currency","e":true},{"v":null,"f":"I6*J6","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L6:P6)+(SUM(L6:P6)*Q6)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":5,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-108","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-09-01","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-09-02","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I7*J7","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L7:P7)+(SUM(L7:P7)*Q7)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":6,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-103","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-12-01","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-12-02","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I8*J8","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L8:P8)+(SUM(L8:P8)*Q8)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}]
+      ],
+      "totais": [null,null,null,null,null,null,null,null,{"v":null,"f":"SUM(I2:I8)","h":false,"fmt":"hours","e":false},null,{"v":null,"f":"SUM(K2:K8)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(L2:L8)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(M2:M8)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(N2:N8)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(O2:O8)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(P2:P8)","h":false,"fmt":"currency","e":false},null,{"v":null,"f":"SUM(R2:R8)","h":false,"fmt":"currency","e":false},null,null]
+    },
+    "pendencias": [
+      {
+        "demanda": "DEM-104",
+        "pendencias": ["fato: Demanda cancelada"]
+      },
+      {
+        "demanda": "DEM-107",
+        "pendencias": ["aviso: Demanda interna com empresa Vale — não entra na medição da Vale","aviso: Sem preço unitário HH (célula J em branco)","aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-102",
+        "pendencias": ["aviso: Sem preço HH presencial (célula J em branco)","aviso: Sem preço HH online (célula J em branco)","aviso: Medição não iniciada"]
+      },
+      {
+        "demanda": "DEM-101",
+        "pendencias": ["aviso: Sem ID SAP / Pedido Cliente (célula B em branco)","aviso: Medição não pronta (Em lançamento de despesas)"]
+      },
+      {
+        "demanda": "DEM-105",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)","aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-103",
+        "pendencias": ["aviso: Demanda não concluída (Alocada)","aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-100",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 30,00)"]
+      },
+      {
+        "demanda": "DEM-108",
+        "pendencias": ["aviso: Sem medição aberta"]
+      }
+    ],
+    "modeloEmpresa": {
+      "colunas": ["A:dem","B:loc","C:ali","D:hos","E:out","F:tot"],
+      "linhas": [
+        [{"v":"DEM-100","f":null,"h":false,"fmt":"text","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":false},{"v":50,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false},{"v":25,"f":null,"h":false,"fmt":"currency","e":false},{"v":355,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-101","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-105","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-102","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-108","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-103","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}]
+      ],
+      "totais": [null,{"v":null,"f":"SUM(B2:B7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(C2:C7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(D2:D7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(E2:E7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(F2:F7)","h":false,"fmt":"currency","e":false}]
+    },
+    "bm": {}
+  },
+  "todasTurmas": {
+    "turmas": {
+      "colunas": ["A:anexo","B:idTurma","C:treinamento","D:local","E:dataInicio","F:dataFim","G:horarioInicio","H:horarioFim","I:cargaHoraria","J:precoHH","K:valorTotal","L:locacao","M:combustivel","N:alimentacao","O:hospedagem","P:outros","Q:pctDespesa","R:valorTotalDespesas","S:consultor","T:observacao"],
+      "linhas": [
+        [{"v":1,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-600","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Básico EAD","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":4,"f":null,"h":false,"fmt":"hours","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I2*J2","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L2:P2)+(SUM(L2:P2)*Q2)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":2,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-601","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Básico EAD","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":4,"f":null,"h":false,"fmt":"hours","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I3*J3","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L3:P3)+(SUM(L3:P3)*Q3)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":3,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-602","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 33 Ao Vivo","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":90,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I4*J4","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L4:P4)+(SUM(L4:P4)*Q4)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-603","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I5*J5","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L5:P5)+(SUM(L5:P5)*Q5)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":5,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-604","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Presencial","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":290,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I6*J6","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":true,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L6:P6)+(SUM(L6:P6)*Q6)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":5,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-604","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Online","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":32,"f":null,"h":false,"fmt":"hours","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I7*J7","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L7:P7)+(SUM(L7:P7)*Q7)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":6,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-608","f":null,"h":false,"fmt":"text","e":false},{"v":"Curso sem modalidade","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":70,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I8*J8","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L8:P8)+(SUM(L8:P8)*Q8)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":7,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-609","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I9*J9","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L9:P9)+(SUM(L9:P9)*Q9)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":8,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-610","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Básico EAD","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":4,"f":null,"h":false,"fmt":"hours","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I10*J10","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L10:P10)+(SUM(L10:P10)*Q10)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":9,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-605","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-09-14","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-09-18","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I11*J11","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L11:P11)+(SUM(L11:P11)*Q11)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":10,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-607","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Básico EAD","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-09-16","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-09-17","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":4,"f":null,"h":false,"fmt":"hours","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I12*J12","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L12:P12)+(SUM(L12:P12)*Q12)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}]
+      ],
+      "totais": [null,null,null,null,null,null,null,null,{"v":null,"f":"SUM(I2:I12)","h":false,"fmt":"hours","e":false},null,{"v":null,"f":"SUM(K2:K12)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(L2:L12)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(M2:M12)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(N2:N12)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(O2:O12)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(P2:P12)","h":false,"fmt":"currency","e":false},null,{"v":null,"f":"SUM(R2:R12)","h":false,"fmt":"currency","e":false},null,null]
+    },
+    "pendencias": [
+      {
+        "demanda": "DEM-606",
+        "pendencias": ["fato: Demanda cancelada"]
+      },
+      {
+        "demanda": "DEM-604",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)","aviso: Lançamento sem valor em Alimentação (1 item · célula N)"]
+      },
+      {
+        "demanda": "DEM-601",
+        "pendencias": ["aviso: Online sem conclusão registrada — confirme que a turma aconteceu"]
+      },
+      {
+        "demanda": "DEM-602",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)"]
+      },
+      {
+        "demanda": "DEM-603",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)"]
+      },
+      {
+        "demanda": "DEM-608",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)"]
+      },
+      {
+        "demanda": "DEM-609",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)"]
+      },
+      {
+        "demanda": "DEM-605",
+        "pendencias": ["aviso: Demanda não concluída (Em Andamento)"]
+      },
+      {
+        "demanda": "DEM-607",
+        "pendencias": ["aviso: Demanda não concluída (Alocada)"]
+      }
+    ],
+    "modeloEmpresa": {
+      "colunas": ["A:dem","B:loc","C:ali","D:hos","E:out","F:tot"],
+      "linhas": [
+        [{"v":"DEM-600","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-601","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-602","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-603","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-604","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":true,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":true,"fmt":"currency","e":false}],
+        [{"v":"DEM-608","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-609","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-610","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-605","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-607","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}]
+      ],
+      "totais": [null,{"v":null,"f":"SUM(B2:B11)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(C2:C11)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(D2:D11)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(E2:E11)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(F2:F11)","h":false,"fmt":"currency","e":false}]
+    },
+    "bm": {}
+  },
+  "bm": {
+    "turmas": {
+      "colunas": ["A:anexo","B:idTurma","C:treinamento","D:local","E:dataInicio","F:dataFim","G:horarioInicio","H:horarioFim","I:cargaHoraria","J:precoHH","K:valorTotal","L:locacao","M:combustivel","N:alimentacao","O:hospedagem","P:outros","Q:pctDespesa","R:valorTotalDespesas","S:consultor","T:observacao"],
+      "linhas": [
+        [{"v":1,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-100","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I2*J2","h":false,"fmt":"currency","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":false},{"v":45,"f":null,"h":false,"fmt":"currency","e":true},{"v":50,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false},{"v":25,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L2:P2)+(SUM(L2:P2)*Q2)","h":false,"fmt":"currency","e":false},{"v":"Titular / Segundo","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":2,"f":null,"h":false,"fmt":"integer","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":150,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I3*J3","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L3:P3)+(SUM(L3:P3)*Q3)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":3,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-105","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I4*J4","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L4:P4)+(SUM(L4:P4)*Q4)","h":false,"fmt":"currency","e":false},{"v":null,"f":null,"h":true,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-110","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-12","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-13","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I5*J5","h":false,"fmt":"currency","e":false},{"v":100,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.1,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L5:P5)+(SUM(L5:P5)*Q5)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":5,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-111","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-14","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-14","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I6*J6","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":300,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L6:P6)+(SUM(L6:P6)*Q6)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":6,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-112","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-15","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-16","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":130,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I7*J7","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L7:P7)+(SUM(L7:P7)*Q7)","h":false,"fmt":"currency","e":false},{"v":"Segundo","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":7,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-113","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-17","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-18","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I8*J8","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L8:P8)+(SUM(L8:P8)*Q8)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":8,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-114","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Vitória","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-19","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-20","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I9*J9","h":false,"fmt":"currency","e":false},{"v":140,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":60,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L9:P9)+(SUM(L9:P9)*Q9)","h":false,"fmt":"currency","e":false},{"v":"Segundo","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":9,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-102","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Presencial","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-20","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-22","f":null,"h":false,"fmt":"date","e":false},{"v":"13:00","f":null,"h":false,"fmt":"time","e":false},{"v":"18:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":null,"f":null,"h":true,"fmt":"currency","e":true},{"v":null,"f":"I10*J10","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L10:P10)+(SUM(L10:P10)*Q10)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":9,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-102","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Online","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-20","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-22","f":null,"h":false,"fmt":"date","e":false},{"v":"13:00","f":null,"h":false,"fmt":"time","e":false},{"v":"18:00","f":null,"h":false,"fmt":"time","e":false},{"v":32,"f":null,"h":false,"fmt":"hours","e":false},{"v":null,"f":null,"h":true,"fmt":"currency","e":true},{"v":null,"f":"I11*J11","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L11:P11)+(SUM(L11:P11)*Q11)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":10,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-115","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Itabira","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-24","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-25","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I12*J12","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":250,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L12:P12)+(SUM(L12:P12)*Q12)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":11,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-108","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-09-01","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-09-02","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I13*J13","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L13:P13)+(SUM(L13:P13)*Q13)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":12,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-103","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-12-01","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-12-02","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I14*J14","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L14:P14)+(SUM(L14:P14)*Q14)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}]
+      ],
+      "totais": [null,null,null,null,null,null,null,null,{"v":null,"f":"SUM(I2:I14)","h":false,"fmt":"hours","e":false},null,{"v":null,"f":"SUM(K2:K14)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(L2:L14)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(M2:M14)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(N2:N14)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(O2:O14)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(P2:P14)","h":false,"fmt":"currency","e":false},null,{"v":null,"f":"SUM(R2:R14)","h":false,"fmt":"currency","e":false},null,null]
+    },
+    "pendencias": [
+      {
+        "demanda": "DEM-104",
+        "pendencias": ["fato: Demanda cancelada"]
+      },
+      {
+        "demanda": "DEM-107",
+        "pendencias": ["aviso: Demanda interna com empresa Vale — não entra na medição da Vale","aviso: Sem preço unitário HH (célula J em branco)","aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-102",
+        "pendencias": ["aviso: Sem preço HH presencial (célula J em branco)","aviso: Sem preço HH online (célula J em branco)","aviso: Medição não iniciada"]
+      },
+      {
+        "demanda": "DEM-101",
+        "pendencias": ["aviso: Sem ID SAP / Pedido Cliente (célula B em branco)","aviso: Medição não pronta (Em lançamento de despesas)"]
+      },
+      {
+        "demanda": "DEM-105",
+        "pendencias": ["aviso: Sem instrutor titular (célula S em branco)","aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-103",
+        "pendencias": ["aviso: Demanda não concluída (Alocada)","aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-100",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 30,00)"]
+      },
+      {
+        "demanda": "DEM-111",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 20,00)"]
+      },
+      {
+        "demanda": "DEM-113",
+        "pendencias": ["aviso: Sem medição aberta"]
+      },
+      {
+        "demanda": "DEM-108",
+        "pendencias": ["aviso: Sem medição aberta"]
+      }
+    ],
+    "modeloEmpresa": {
+      "colunas": ["A:dem","B:loc","C:ali","D:hos","E:out","F:tot"],
+      "linhas": [
+        [{"v":"DEM-100","f":null,"h":false,"fmt":"text","e":false},{"v":80,"f":null,"h":false,"fmt":"currency","e":false},{"v":50,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false},{"v":25,"f":null,"h":false,"fmt":"currency","e":false},{"v":355,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-101","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-105","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-110","f":null,"h":false,"fmt":"text","e":false},{"v":100,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":100,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-111","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":300,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":300,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-112","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-113","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-114","f":null,"h":false,"fmt":"text","e":false},{"v":140,"f":null,"h":false,"fmt":"currency","e":false},{"v":60,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-102","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-115","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":250,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":250,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-108","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-103","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}]
+      ],
+      "totais": [null,{"v":null,"f":"SUM(B2:B13)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(C2:C13)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(D2:D13)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(E2:E13)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(F2:F13)","h":false,"fmt":"currency","e":false}]
+    },
+    "bm": {
+      "sudeste": {
+        "corredor": "Sudeste",
+        "corredores": ["Sudeste"],
+        "minas": [
+          {
+            "corredor": "Sudeste",
+            "mina": "Brucutu",
+            "contextKey": "Sudeste|Brucutu",
+            "cabecalhoIncompleto": [],
+            "turmas": ["DEM-100","DEM-105","DEM-110","DEM-112","DEM-102"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Presencial",
+                "parte": "PRESENCIAL",
+                "unidade": "Hora/Aula ",
+                "preco": null,
+                "quantidade": 8,
+                "turmas": ["DEM-102"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Online",
+                "parte": "ONLINE",
+                "unidade": "Hora/Aula ",
+                "preco": null,
+                "quantidade": 32,
+                "turmas": ["DEM-102"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 48,
+                "turmas": ["DEM-100","DEM-105","DEM-110"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 130,
+                "quantidade": 16,
+                "turmas": ["DEM-112"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 590,
+                "turmas": ["DEM-100","DEM-105","DEM-110","DEM-112","DEM-102"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 7840,
+            "totalDespesas": 590,
+            "naoReembolsavelExcluido": 30,
+            "turmasComNaoReembolsavel": ["DEM-100"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Timbopeba",
+            "contextKey": "Sudeste|Timbopeba",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-101","DEM-111"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 8,
+                "turmas": ["DEM-111"],
+                "trainingIds": ["T_PRE2"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 150,
+                "quantidade": 16,
+                "turmas": ["DEM-101"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 360,
+                "turmas": ["DEM-101","DEM-111"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 3360,
+            "totalDespesas": 360,
+            "naoReembolsavelExcluido": 20,
+            "turmasComNaoReembolsavel": ["DEM-111"],
+            "turmasComValorAConferir": []
+          }
+        ],
+        "semLocal": ["DEM-113"],
+        "semCorredor": [],
+        "nomesDuplicados": [
+          {
+            "nome": "nr 35 trabalho em altura",
+            "trainingIds": ["T_PRE","T_PRE2"]
+          }
+        ],
+        "naoReembolsavelExcluido": 50,
+        "turmasComNaoReembolsavel": 2
+      },
+      "todos": {
+        "corredor": "",
+        "corredores": ["Ferrovia/MG","Sudeste"],
+        "minas": [
+          {
+            "corredor": "Ferrovia/MG",
+            "mina": "Vitória",
+            "contextKey": "Ferrovia/MG|Vitória",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-114"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 16,
+                "turmas": ["DEM-114"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 240,
+                "turmas": ["DEM-114"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 1920,
+            "totalDespesas": 240,
+            "naoReembolsavelExcluido": 0,
+            "turmasComNaoReembolsavel": [],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Brucutu",
+            "contextKey": "Sudeste|Brucutu",
+            "cabecalhoIncompleto": [],
+            "turmas": ["DEM-100","DEM-105","DEM-110","DEM-112","DEM-102"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Presencial",
+                "parte": "PRESENCIAL",
+                "unidade": "Hora/Aula ",
+                "preco": null,
+                "quantidade": 8,
+                "turmas": ["DEM-102"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Online",
+                "parte": "ONLINE",
+                "unidade": "Hora/Aula ",
+                "preco": null,
+                "quantidade": 32,
+                "turmas": ["DEM-102"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 48,
+                "turmas": ["DEM-100","DEM-105","DEM-110"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 130,
+                "quantidade": 16,
+                "turmas": ["DEM-112"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 590,
+                "turmas": ["DEM-100","DEM-105","DEM-110","DEM-112","DEM-102"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 7840,
+            "totalDespesas": 590,
+            "naoReembolsavelExcluido": 30,
+            "turmasComNaoReembolsavel": ["DEM-100"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Timbopeba",
+            "contextKey": "Sudeste|Timbopeba",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-101","DEM-111"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 8,
+                "turmas": ["DEM-111"],
+                "trainingIds": ["T_PRE2"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 150,
+                "quantidade": 16,
+                "turmas": ["DEM-101"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 360,
+                "turmas": ["DEM-101","DEM-111"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 3360,
+            "totalDespesas": 360,
+            "naoReembolsavelExcluido": 20,
+            "turmasComNaoReembolsavel": ["DEM-111"],
+            "turmasComValorAConferir": []
+          }
+        ],
+        "semLocal": ["DEM-113"],
+        "semCorredor": ["DEM-115"],
+        "nomesDuplicados": [
+          {
+            "nome": "nr 35 trabalho em altura",
+            "trainingIds": ["T_PRE","T_PRE2"]
+          }
+        ],
+        "naoReembolsavelExcluido": 50,
+        "turmasComNaoReembolsavel": 2
+      }
+    }
+  },
+  "naoReembolsa1297": {
+    "turmas": {
+      "colunas": ["A:anexo","B:idTurma","C:treinamento","D:local","E:dataInicio","F:dataFim","G:horarioInicio","H:horarioFim","I:cargaHoraria","J:precoHH","K:valorTotal","L:locacao","M:combustivel","N:alimentacao","O:hospedagem","P:outros","Q:pctDespesa","R:valorTotalDespesas","S:consultor","T:observacao"],
+      "linhas": [
+        [{"v":1,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1297","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I2*J2","h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L2:P2)+(SUM(L2:P2)*Q2)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}]
+      ],
+      "totais": [null,null,null,null,null,null,null,null,{"v":null,"f":"SUM(I2:I2)","h":false,"fmt":"hours","e":false},null,{"v":null,"f":"SUM(K2:K2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(L2:L2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(M2:M2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(N2:N2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(O2:O2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(P2:P2)","h":false,"fmt":"currency","e":false},null,{"v":null,"f":"SUM(R2:R2)","h":false,"fmt":"currency","e":false},null,null]
+    },
+    "pendencias": [
+      {
+        "demanda": "DEM-1297",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 180,89)"]
+      }
+    ],
+    "modeloEmpresa": {
+      "colunas": ["A:dem","B:loc","C:ali","D:hos","E:out","F:tot"],
+      "linhas": [
+        [{"v":"DEM-1297","f":null,"h":false,"fmt":"text","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false}]
+      ],
+      "totais": [null,{"v":null,"f":"SUM(B2:B2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(C2:C2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(D2:D2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(E2:E2)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(F2:F2)","h":false,"fmt":"currency","e":false}]
+    },
+    "bm": {}
+  },
+  "bmNaoReembolsa": {
+    "turmas": {
+      "colunas": ["A:anexo","B:idTurma","C:treinamento","D:local","E:dataInicio","F:dataFim","G:horarioInicio","H:horarioFim","I:cargaHoraria","J:precoHH","K:valorTotal","L:locacao","M:combustivel","N:alimentacao","O:hospedagem","P:outros","Q:pctDespesa","R:valorTotalDespesas","S:consultor","T:observacao"],
+      "linhas": [
+        [{"v":1,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1297","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-10","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-11","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I2*J2","h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L2:P2)+(SUM(L2:P2)*Q2)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":2,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1303","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-12","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-13","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I3*J3","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L3:P3)+(SUM(L3:P3)*Q3)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":3,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1298","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-14","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-15","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I4*J4","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L4:P4)+(SUM(L4:P4)*Q4)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1301","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Presencial","f":null,"h":false,"fmt":"text","e":false},{"v":"Cauê","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-17","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-18","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":290,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I5*J5","h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L5:P5)+(SUM(L5:P5)*Q5)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1301","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Online","f":null,"h":false,"fmt":"text","e":false},{"v":"Cauê","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-17","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-18","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":32,"f":null,"h":false,"fmt":"hours","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I6*J6","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L6:P6)+(SUM(L6:P6)*Q6)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":5,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-1304","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Vitória","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-19","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-20","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I7*J7","h":false,"fmt":"currency","e":false},{"v":140,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L7:P7)+(SUM(L7:P7)*Q7)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}]
+      ],
+      "totais": [null,null,null,null,null,null,null,null,{"v":null,"f":"SUM(I2:I7)","h":false,"fmt":"hours","e":false},null,{"v":null,"f":"SUM(K2:K7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(L2:L7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(M2:M7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(N2:N7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(O2:O7)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(P2:P7)","h":false,"fmt":"currency","e":false},null,{"v":null,"f":"SUM(R2:R7)","h":false,"fmt":"currency","e":false},null,null]
+    },
+    "pendencias": [
+      {
+        "demanda": "DEM-1297",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 180,89)"]
+      },
+      {
+        "demanda": "DEM-1303",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 30,00)"]
+      },
+      {
+        "demanda": "DEM-1298",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 332,86)"]
+      },
+      {
+        "demanda": "DEM-1301",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 180,89)"]
+      },
+      {
+        "demanda": "DEM-1304",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 46,95)"]
+      }
+    ],
+    "modeloEmpresa": {
+      "colunas": ["A:dem","B:loc","C:ali","D:hos","E:out","F:tot"],
+      "linhas": [
+        [{"v":"DEM-1297","f":null,"h":false,"fmt":"text","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-1303","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-1298","f":null,"h":false,"fmt":"text","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-1301","f":null,"h":false,"fmt":"text","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-1304","f":null,"h":false,"fmt":"text","e":false},{"v":140,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":140,"f":null,"h":false,"fmt":"currency","e":false}]
+      ],
+      "totais": [null,{"v":null,"f":"SUM(B2:B6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(C2:C6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(D2:D6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(E2:E6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(F2:F6)","h":false,"fmt":"currency","e":false}]
+    },
+    "bm": {
+      "sudeste": {
+        "corredor": "Sudeste",
+        "corredores": ["Sudeste"],
+        "minas": [
+          {
+            "corredor": "Sudeste",
+            "mina": "Brucutu",
+            "contextKey": "Sudeste|Brucutu",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1297","DEM-1303"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 32,
+                "turmas": ["DEM-1297","DEM-1303"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 422.36400000000003,
+                "turmas": ["DEM-1297","DEM-1303"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 3840,
+            "totalDespesas": 422.36400000000003,
+            "naoReembolsavelExcluido": 210.89,
+            "turmasComNaoReembolsavel": ["DEM-1297","DEM-1303"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Cauê",
+            "contextKey": "Sudeste|Cauê",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1301"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Presencial",
+                "parte": "PRESENCIAL",
+                "unidade": "Hora/Aula ",
+                "preco": 290,
+                "quantidade": 8,
+                "turmas": ["DEM-1301"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Online",
+                "parte": "ONLINE",
+                "unidade": "Hora/Aula ",
+                "preco": 200,
+                "quantidade": 32,
+                "turmas": ["DEM-1301"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 182.364,
+                "turmas": ["DEM-1301"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 8720,
+            "totalDespesas": 182.364,
+            "naoReembolsavelExcluido": 180.89,
+            "turmasComNaoReembolsavel": ["DEM-1301"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Timbopeba",
+            "contextKey": "Sudeste|Timbopeba",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1298"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 16,
+                "turmas": ["DEM-1298"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 0,
+                "turmas": ["DEM-1298"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 1920,
+            "totalDespesas": 0,
+            "naoReembolsavelExcluido": 332.86,
+            "turmasComNaoReembolsavel": ["DEM-1298"],
+            "turmasComValorAConferir": []
+          }
+        ],
+        "semLocal": [],
+        "semCorredor": [],
+        "nomesDuplicados": [],
+        "naoReembolsavelExcluido": 724.64,
+        "turmasComNaoReembolsavel": 4
+      },
+      "todos": {
+        "corredor": "",
+        "corredores": ["Ferrovia/MG","Sudeste"],
+        "minas": [
+          {
+            "corredor": "Ferrovia/MG",
+            "mina": "Vitória",
+            "contextKey": "Ferrovia/MG|Vitória",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1304"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 16,
+                "turmas": ["DEM-1304"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 168,
+                "turmas": ["DEM-1304"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 1920,
+            "totalDespesas": 168,
+            "naoReembolsavelExcluido": 46.95,
+            "turmasComNaoReembolsavel": ["DEM-1304"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Brucutu",
+            "contextKey": "Sudeste|Brucutu",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1297","DEM-1303"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 32,
+                "turmas": ["DEM-1297","DEM-1303"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 422.36400000000003,
+                "turmas": ["DEM-1297","DEM-1303"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 3840,
+            "totalDespesas": 422.36400000000003,
+            "naoReembolsavelExcluido": 210.89,
+            "turmasComNaoReembolsavel": ["DEM-1297","DEM-1303"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Cauê",
+            "contextKey": "Sudeste|Cauê",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1301"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Presencial",
+                "parte": "PRESENCIAL",
+                "unidade": "Hora/Aula ",
+                "preco": 290,
+                "quantidade": 8,
+                "turmas": ["DEM-1301"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Online",
+                "parte": "ONLINE",
+                "unidade": "Hora/Aula ",
+                "preco": 200,
+                "quantidade": 32,
+                "turmas": ["DEM-1301"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 182.364,
+                "turmas": ["DEM-1301"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 8720,
+            "totalDespesas": 182.364,
+            "naoReembolsavelExcluido": 180.89,
+            "turmasComNaoReembolsavel": ["DEM-1301"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Timbopeba",
+            "contextKey": "Sudeste|Timbopeba",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-1298"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 16,
+                "turmas": ["DEM-1298"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 0,
+                "turmas": ["DEM-1298"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 1920,
+            "totalDespesas": 0,
+            "naoReembolsavelExcluido": 332.86,
+            "turmasComNaoReembolsavel": ["DEM-1298"],
+            "turmasComValorAConferir": []
+          }
+        ],
+        "semLocal": [],
+        "semCorredor": [],
+        "nomesDuplicados": [],
+        "naoReembolsavelExcluido": 771.59,
+        "turmasComNaoReembolsavel": 5
+      }
+    }
+  },
+  "rica": {
+    "turmas": {
+      "colunas": ["A:anexo","B:idTurma","C:treinamento","D:local","E:dataInicio","F:dataFim","G:horarioInicio","H:horarioFim","I:cargaHoraria","J:precoHH","K:valorTotal","L:locacao","M:combustivel","N:alimentacao","O:hospedagem","P:outros","Q:pctDespesa","R:valorTotalDespesas","S:consultor","T:observacao"],
+      "linhas": [
+        [{"v":1,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-200","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-03","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-04","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I2*J2","h":false,"fmt":"currency","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":12.5,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L2:P2)+(SUM(L2:P2)*Q2)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":2,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-201","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Brucutu","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-05","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-05","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I3*J3","h":false,"fmt":"currency","e":false},{"v":0.30000000000000004,"f":null,"h":false,"fmt":"currency","e":false},{"v":33.33,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":380,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.15,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L3:P3)+(SUM(L3:P3)*Q3)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":3,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-202","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Presencial","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-06","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-07","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":8,"f":null,"h":false,"fmt":"hours","e":false},{"v":290,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I4*J4","h":false,"fmt":"currency","e":false},{"v":90,"f":null,"h":false,"fmt":"currency","e":false},{"v":20,"f":null,"h":false,"fmt":"currency","e":true},{"v":40,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L4:P4)+(SUM(L4:P4)*Q4)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":3,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-202","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 20 Intermediário – Online","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-06","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-07","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":32,"f":null,"h":false,"fmt":"hours","e":false},{"v":200,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I5*J5","h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L5:P5)+(SUM(L5:P5)*Q5)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}],
+        [{"v":4,"f":null,"h":false,"fmt":"integer","e":false},{"v":"SAP-203","f":null,"h":false,"fmt":"text","e":false},{"v":"NR 35 Trabalho em Altura","f":null,"h":false,"fmt":"text","e":false},{"v":"Timbopeba","f":null,"h":false,"fmt":"text","e":false},{"v":"2026-08-08","f":null,"h":false,"fmt":"date","e":false},{"v":"2026-08-08","f":null,"h":false,"fmt":"date","e":false},{"v":"08:00","f":null,"h":false,"fmt":"time","e":false},{"v":"17:00","f":null,"h":false,"fmt":"time","e":false},{"v":16,"f":null,"h":false,"fmt":"hours","e":false},{"v":120,"f":null,"h":false,"fmt":"currency","e":true},{"v":null,"f":"I6*J6","h":false,"fmt":"currency","e":false},{"v":71.234,"f":null,"h":true,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":true},{"v":0,"f":null,"h":true,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":15,"f":null,"h":false,"fmt":"currency","e":false},{"v":0.2,"f":null,"h":false,"fmt":"percent","e":true},{"v":null,"f":"SUM(L6:P6)+(SUM(L6:P6)*Q6)","h":false,"fmt":"currency","e":false},{"v":"Titular","f":null,"h":false,"fmt":"text","e":false},{"v":null,"f":null,"h":false,"fmt":"text","e":true}]
+      ],
+      "totais": [null,null,null,null,null,null,null,null,{"v":null,"f":"SUM(I2:I6)","h":false,"fmt":"hours","e":false},null,{"v":null,"f":"SUM(K2:K6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(L2:L6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(M2:M6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(N2:N6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(O2:O6)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(P2:P6)","h":false,"fmt":"currency","e":false},null,{"v":null,"f":"SUM(R2:R6)","h":false,"fmt":"currency","e":false},null,null]
+    },
+    "pendencias": [
+      {
+        "demanda": "DEM-203",
+        "pendencias": ["aviso: Notinha sem valor em Locomoção (1 item · célula L)","aviso: Valor suspeito em Locomoção (1,234 — 3+ casas decimais · célula L)","aviso: Valor ilegível em Alimentação — fora da soma (\"1.234\" · célula N)"]
+      },
+      {
+        "demanda": "DEM-200",
+        "pendencias": ["aviso: Item não reembolsável fora das colunas da Vale (R$ 46,95)"]
+      }
+    ],
+    "modeloEmpresa": {
+      "colunas": ["A:dem","B:loc","C:ali","D:hos","E:out","F:tot"],
+      "linhas": [
+        [{"v":"DEM-200","f":null,"h":false,"fmt":"text","e":false},{"v":151.97,"f":null,"h":false,"fmt":"currency","e":false},{"v":12.5,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":164.47,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-201","f":null,"h":false,"fmt":"text","e":false},{"v":0.30000000000000004,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":380,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":380.3,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-202","f":null,"h":false,"fmt":"text","e":false},{"v":90,"f":null,"h":false,"fmt":"currency","e":false},{"v":40,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":130,"f":null,"h":false,"fmt":"currency","e":false}],
+        [{"v":"DEM-203","f":null,"h":false,"fmt":"text","e":false},{"v":71.234,"f":null,"h":true,"fmt":"currency","e":false},{"v":0,"f":null,"h":true,"fmt":"currency","e":false},{"v":0,"f":null,"h":false,"fmt":"currency","e":false},{"v":15,"f":null,"h":false,"fmt":"currency","e":false},{"v":86.234,"f":null,"h":true,"fmt":"currency","e":false}]
+      ],
+      "totais": [null,{"v":null,"f":"SUM(B2:B5)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(C2:C5)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(D2:D5)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(E2:E5)","h":false,"fmt":"currency","e":false},{"v":null,"f":"SUM(F2:F5)","h":false,"fmt":"currency","e":false}]
+    },
+    "bm": {
+      "sudeste": {
+        "corredor": "Sudeste",
+        "corredores": ["Sudeste"],
+        "minas": [
+          {
+            "corredor": "Sudeste",
+            "mina": "Brucutu",
+            "contextKey": "Sudeste|Brucutu",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-200","DEM-201"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 32,
+                "turmas": ["DEM-200","DEM-201"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 673.0385,
+                "turmas": ["DEM-200","DEM-201"],
+                "trainingIds": []
+              }
+            ],
+            "totalTreinamentos": 3840,
+            "totalDespesas": 673.0385,
+            "naoReembolsavelExcluido": 46.95,
+            "turmasComNaoReembolsavel": ["DEM-200"],
+            "turmasComValorAConferir": []
+          },
+          {
+            "corredor": "Sudeste",
+            "mina": "Timbopeba",
+            "contextKey": "Sudeste|Timbopeba",
+            "cabecalhoIncompleto": ["gerenciaExecutiva","gerencia","contrato","contratada","objeto","gestor","local"],
+            "turmas": ["DEM-202","DEM-203"],
+            "linhas": [
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Presencial",
+                "parte": "PRESENCIAL",
+                "unidade": "Hora/Aula ",
+                "preco": 290,
+                "quantidade": 8,
+                "turmas": ["DEM-202"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 20 Intermediário – Online",
+                "parte": "ONLINE",
+                "unidade": "Hora/Aula ",
+                "preco": 200,
+                "quantidade": 32,
+                "turmas": ["DEM-202"],
+                "trainingIds": ["T_HIB"]
+              },
+              {
+                "tipo": "treinamento",
+                "qqp": "20",
+                "descricao": "Aplicação de Treinamento - NR 35 Trabalho em Altura",
+                "unidade": "Hora/Aula ",
+                "preco": 120,
+                "quantidade": 16,
+                "turmas": ["DEM-203"],
+                "trainingIds": ["T_PRE"]
+              },
+              {
+                "tipo": "despesas",
+                "qqp": "70",
+                "descricao": "Despesas Tributáveis (hospedagem,transporte e alimentação)",
+                "unidade": 1,
+                "preco": 1,
+                "quantidade": 283.4808,
+                "turmas": ["DEM-202","DEM-203"],
+                "trainingIds": [],
+                "conferir": ["quantidade"]
+              }
+            ],
+            "totalTreinamentos": 10640,
+            "totalDespesas": 283.4808,
+            "naoReembolsavelExcluido": 0,
+            "turmasComNaoReembolsavel": [],
+            "turmasComValorAConferir": ["DEM-203"]
+          }
+        ],
+        "semLocal": [],
+        "semCorredor": [],
+        "nomesDuplicados": [],
+        "naoReembolsavelExcluido": 46.95,
+        "turmasComNaoReembolsavel": 1
+      }
+    }
+  }
+}

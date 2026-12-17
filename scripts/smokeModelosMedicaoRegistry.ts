@@ -100,7 +100,7 @@ const linhaPainel = (over: any = {}) => ({
     nDias: 2,
     statusCalculado: 'CONCLUIDA',
     titulares: ['Titular'],
-    despesas: { locomocao: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 },
+    despesas: { locomocao: 0, locomocaoSemCombustivel: 0, combustivel: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 },
     medicaoStatus: over.medicaoStatus ?? 'PRONTA_FATURAMENTO',
     temMedicao: over.temMedicao ?? true,
   },

@@ -21,13 +21,15 @@
  *     Tudo isso produziria célula errada ou vazia numa medição que vai para o
  *     cliente.
  *   • ALERTA (`aviso`) — gera, mas alguém devia olhar: modelo sem nenhuma
- *     coluna ligada a dado do app (sairia uma planilha só de constantes).
+ *     coluna ligada a dado do app (sairia uma planilha só de constantes);
+ *     "locomoção, inclui combustível" e "combustível" no mesmo modelo (o
+ *     combustível sairia em duas colunas — 12/2026).
  *
  * Nunca lança. Configuração velha não é exceção — é texto em português.
  */
 import { validateFormulaSpec } from './formula';
 import { formulaTextRefs, formulaTextOf } from './resolve';
-import { isSourceField } from './sourceFields';
+import { SOURCE_FIELDS, isSourceField } from './sourceFields';
 import type { MeasurementTemplate, TemplateColumn, TemplateSheet } from './types';
 
 export type ProblemaSeveridade = 'bloqueio' | 'alerta';
@@ -51,6 +53,21 @@ export interface ValidacaoDeModelo {
 const ORIGENS_INTERNAS = new Set(['manual', 'formula', 'sequence', 'constant', 'blank']);
 
 const rotulo = (c: TemplateColumn) => c.header || c.key;
+
+/**
+ * "Locomoção, inclui combustível" e "combustível" no mesmo modelo: o item do
+ * card Combustível sairia nas DUAS colunas (12/2026). Alerta, não bloqueio —
+ * pode ser de propósito (uma coluna de conferência), mas não em silêncio. A
+ * tela de mapeamento mostra o mesmo texto enquanto a pessoa configura.
+ * `campos`: o que a coluna lê (o campo, e o `fallbackSource` da digitada).
+ */
+export function avisoCombustivelEmDobro(colunas: { rotulo: string; campos: (string | null | undefined)[] }[]): string | null {
+  const inclui = colunas.find(c => c.campos.includes('expenses.locomocao'));
+  const combustivel = colunas.find(c => c !== inclui && c.campos.includes('expenses.combustivel'));
+  if (!inclui || !combustivel) return null;
+  const nome = (f: 'expenses.locomocao' | 'expenses.combustivel' | 'expenses.locomocaoSemCombustivel') => SOURCE_FIELDS[f].label;
+  return `A coluna «${inclui.rotulo}» (${nome('expenses.locomocao')}) já soma o combustível que a coluna «${combustivel.rotulo}» (${nome('expenses.combustivel')}) mostra: o combustível sairia duas vezes. Troque a primeira por «${nome('expenses.locomocaoSemCombustivel')}».`;
+}
 
 function validarAba(
   sheet: TemplateSheet,
@@ -147,6 +164,9 @@ function validarAba(
       });
     }
   }
+
+  const emDobro = avisoCombustivelEmDobro(colunas.map(c => ({ rotulo: rotulo(c), campos: [c.source, c.fallbackSource] })));
+  if (emDobro) add({ key: `combustivel-em-dobro:${sheet.name}`, severidade: 'alerta', texto: emDobro });
 
   if (colunas.length === 0) {
     add({ key: 'sem-colunas', severidade: 'bloqueio', texto: `A aba «${sheet.name}» não tem nenhuma coluna configurada.` });

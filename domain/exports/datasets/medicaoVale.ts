@@ -33,8 +33,12 @@
  *     avulso, v1 ou v2 (o dono do item não importa aqui: a soma é da demanda).
  *     O que ficou fora vai para `naoReembolsavelExcluido`, para o painel
  *     avisar. Órfãos de Outros fora, como no painel. O BM não refaz nada disso:
- *     lê as células desta mesma linha. Combustível não é inferido: coluna
- *     manual do template — o digitado vale como está, sem passar pela regra.
+ *     lê as células desta mesma linha. COMBUSTÍVEL (12/2026): os itens do card
+ *     Combustível saem da locação (`despesas.locomocaoSemCombustivel`) e vão
+ *     para `despesas.combustivel`, que a coluna digitável de combustível lê
+ *     quando a turma não tem valor > 0 digitado (0 salvo ou vazio = medição;
+ *     ver `fallbackSource` em templates/types.ts). Na híbrida, só na linha
+ *     presencial, como as outras despesas.
  *   • DATA INÍCIO = primeiro dia; DATA FIM = último dia REAL (`getDemandLastDay`,
  *     o mesmo dia que o filtro de período usa); HORÁRIOS = hora de parede do
  *     primeiro e do último dia, lidos CRUS (`getDayHorario*Raw`): a demanda
@@ -62,7 +66,13 @@ import type {
   Training,
   InstructorAllocation,
 } from '../../../types';
-import { computeClientMeasurementExpenses, entraNaMedicaoDoCliente, PANEL_EXPENSE_LABELS, type PanelExpenseBucket } from '../../measurementTotals';
+import {
+  computeClientMeasurementExpenses,
+  entraNaMedicaoDoCliente,
+  EXPENSE_CATEGORY_LABELS,
+  PANEL_EXPENSE_LABELS,
+  type PanelExpenseBucket,
+} from '../../measurementTotals';
 import { avisosDeValor, listExpenseValueIssues, type ExpenseValueIssue } from '../../expenseValueIssues';
 import { resolveDemandInstructors } from '../../demandInstructors';
 import { buildTrainingsById } from '../../modalityOptions';
@@ -205,6 +215,42 @@ const FONTE_DO_BUCKET: Record<PanelExpenseBucket, SourceField> = {
   outros: 'expenses.outros',
 };
 
+/**
+ * Para onde vai o aviso de item sem valor / suspeito / ilegível. Um grupo por
+ * bucket do painel, na ordem do card — salvo Locomoção, que sai em DOIS
+ * (12/2026): card Locomoção (coluna de locação) e card Combustível (coluna de
+ * combustível). `fontes` acha a letra num modelo que só tem "locomoção
+ * (inclui combustível)" ou só o total; `conferir` pinta a coluna do card e a
+ * de "locomoção (inclui)", que também soma o item.
+ */
+interface GrupoDeValor {
+  label: string;
+  source: SourceField;
+  fontes: SourceField[];
+  conferir: SourceField[];
+  casa: (i: ExpenseValueIssue) => boolean;
+}
+const GRUPOS_DE_VALOR: GrupoDeValor[] = PANEL_EXPENSE_LABELS.flatMap(({ key, label }): GrupoDeValor[] =>
+  key !== 'locomocao'
+    ? [{ label, source: FONTE_DO_BUCKET[key], fontes: ['expenses.total'], conferir: [FONTE_DO_BUCKET[key]], casa: i => i.bucket === key }]
+    : [
+        {
+          label,
+          source: 'expenses.locomocaoSemCombustivel',
+          fontes: ['expenses.locomocao', 'expenses.total'],
+          conferir: ['expenses.locomocao', 'expenses.locomocaoSemCombustivel'],
+          casa: i => i.bucket === 'locomocao' && i.categoria !== 'COMBUSTIVEL',
+        },
+        {
+          label: EXPENSE_CATEGORY_LABELS.COMBUSTIVEL,
+          source: 'expenses.combustivel',
+          fontes: ['expenses.locomocao', 'expenses.total'],
+          conferir: ['expenses.locomocao', 'expenses.combustivel'],
+          casa: i => i.categoria === 'COMBUSTIVEL',
+        },
+      ]
+);
+
 /* ─────────────────────────── empresa do template ─────────────────────────── */
 
 export function matchesTemplateCompany(
@@ -301,13 +347,13 @@ export function buildMedicaoValeRows(src: MedicaoValeSource): MedicaoValeRow[] {
     if (hibrida && hibrida.ok === false) avisos.push({ texto: hibrida.texto });
 
     let temDespesaAConferir = false;
-    for (const { key, label } of PANEL_EXPENSE_LABELS) {
-      const doBucket = valoresAConferir.filter(i => i.bucket === key);
-      if (doBucket.length === 0) continue;
+    for (const g of GRUPOS_DE_VALOR) {
+      const doGrupo = valoresAConferir.filter(g.casa);
+      if (doGrupo.length === 0) continue;
       temDespesaAConferir = true;
-      conferir.push(FONTE_DO_BUCKET[key]);
-      for (const a of avisosDeValor(doBucket, label)) {
-        avisos.push({ texto: a.texto, detalhe: a.detalhe, source: FONTE_DO_BUCKET[key], fontes: ['expenses.total'], celula: 'destaque' });
+      for (const f of g.conferir) if (!conferir.includes(f)) conferir.push(f);
+      for (const a of avisosDeValor(doGrupo, g.label)) {
+        avisos.push({ texto: a.texto, detalhe: a.detalhe, source: g.source, fontes: g.fontes, celula: 'destaque' });
       }
     }
     if (temDespesaAConferir) conferir.push('expenses.total');
@@ -332,6 +378,8 @@ export function buildMedicaoValeRows(src: MedicaoValeSource): MedicaoValeRow[] {
       titulares: titularIds.map(nameOf),
       despesas: {
         locomocao: reembolsaveis.locomocao,
+        locomocaoSemCombustivel: despesasCliente.locomocaoSemCombustivel,
+        combustivel: despesasCliente.combustivel,
         alimentacao: reembolsaveis.alimentacao,
         hospedagem: reembolsaveis.hospedagem,
         outros: reembolsaveis.outros,
@@ -410,7 +458,9 @@ export const HYBRID_SUFFIX: Record<HybridPart, string> = {
   ONLINE: ' – Online',
 };
 
-const DESPESAS_ZERO: TemplateRowInput['despesas'] = { locomocao: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 };
+const DESPESAS_ZERO: TemplateRowInput['despesas'] = {
+  locomocao: 0, locomocaoSemCombustivel: 0, combustivel: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0,
+};
 
 /**
  * As linhas que entram na aba de turmas, no formato do resolvedor.

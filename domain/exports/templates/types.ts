@@ -126,6 +126,13 @@ export interface TemplateColumn {
   format?: TemplateFormat;
   /** Valor quando ninguém digitou (ex.: 0.2 para o % de despesa; 0 para combustível). */
   defaultValue?: TemplateCellValue;
+  /**
+   * Só com source 'manual' e persistScope 'demand' (12/2026: o combustível da
+   * Vale): sem valor MAIOR QUE ZERO digitado na turma, a coluna lê este campo
+   * da medição (fonte 'medição'). 0 salvo ou vazio = usa a medição; só o
+   * digitado > 0 sobrescreve. Ver `resolveManualValue`.
+   */
+  fallbackSource?: SourceField;
   /** Aparece como célula editável na prévia. */
   editable?: boolean;
   /**

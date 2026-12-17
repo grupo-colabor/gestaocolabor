@@ -71,7 +71,7 @@ const ModeloConferencia: React.FC<{
 
         if (c.source === 'sequence') return String(indice + 1);
         if (c.source === 'blank') return '';
-        if (c.source === 'manual') return fmt(resolveManualValue(c, linha.refs, values).value);
+        if (c.source === 'manual') return fmt(resolveManualValue(c, linha.refs, values, linha.input).value);
         if (c.source === 'constant') return fmt(constantes[c.constantName ?? c.key]);
         if (c.source === 'formula') {
           if (!c.formulaSpec) return '';
@@ -79,7 +79,7 @@ const ModeloConferencia: React.FC<{
             const alvo = colunas.find(x => x.key === key);
             if (!alvo) return null;
             if (alvo.source === 'manual') {
-              const v = resolveManualValue(alvo, linha.refs, values).value;
+              const v = resolveManualValue(alvo, linha.refs, values, linha.input).value;
               return typeof v === 'number' ? v : Number(v) || 0;
             }
             if (alvo.source === 'constant') {

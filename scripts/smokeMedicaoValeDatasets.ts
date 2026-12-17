@@ -294,7 +294,7 @@ export function runValeDatasetChecks(t: ValeSmokeTools): number {
       const [pres, onl] = comFlag.filter(l => l.refs.demandId === 'DEM-102');
       eq('Treinamento com o sufixo de cada parte (travessão)', [pres.input.trainingName, onl.input.trainingName], ['NR 20 Intermediário – Presencial', 'NR 20 Intermediário – Online']);
       eq('carga 40h/8h: 8 presenciais + 32 online', [pres.input.cargaHoraria, onl.input.cargaHoraria], [8, 32]);
-      eq('despesas ficam na presencial; a online nasce zerada', [pres.input.despesas.total, onl.input.despesas], [rows.find(r => r.demand.id === 'DEM-102')!.input.despesas.total, { locomocao: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 }]);
+      eq('despesas ficam na presencial; a online nasce zerada', [pres.input.despesas.total, onl.input.despesas], [rows.find(r => r.demand.id === 'DEM-102')!.input.despesas.total, { locomocao: 0, locomocaoSemCombustivel: 0, combustivel: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 }]);
       check('o resto repete (ID, datas, horários, consultor)', ['clientDemandId', 'dataInicio', 'dataFim', 'horarioInicio', 'horarioFim', 'titulares'].every(k => JSON.stringify((pres.input as any)[k]) === JSON.stringify((onl.input as any)[k])));
 
       const valoresHib = indexTemplateValues([

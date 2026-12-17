@@ -34,7 +34,7 @@
  */
 import type { MedicaoValeRow } from './datasets/medicaoVale';
 import { columnLetter, resolveManualValue } from './templates/resolve';
-import { SOURCE_FIELDS, isSourceField } from './templates/sourceFields';
+import { SOURCE_FIELDS, isSourceField, type SourceField } from './templates/sourceFields';
 import type { HybridPart, MeasurementTemplate, TemplateColumn, TemplateSheet } from './templates/types';
 import { validarTemplate, type ValidacaoDeModelo } from './templates/validate';
 import { getTemplateValue, type TemplateValuesIndex } from './templates/values';
@@ -171,6 +171,8 @@ const NOMES_HISTORICOS = {
   valorManualPresencial: 'preço HH presencial',
   valorManualOnline: 'preço HH online',
   colunas: 'da Vale',
+  /** Combustível digitado que substitui os itens do card (12/2026). */
+  combustivel: 'Combustível',
 } as const;
 
 /** "R$ 290,00" — para citar o preço único antigo no aviso. */
@@ -245,6 +247,15 @@ export function buildPendencias(rows: MedicaoValeRow[], ctx: PendenciasContext):
   /** A coluna do identificador do cliente, quando o mapeamento tem uma. */
   const idClienteCol = colunas.find(c => c.source === 'demand.clientDemandId');
 
+  /**
+   * A coluna que mostra um campo do catálogo: a que o lê direto, ou a
+   * digitada que cai nele sem valor > 0 (`fallbackSource` — o combustível da
+   * Vale, coluna M).
+   */
+  const colunaDoCampo = (f: SourceField) => colunas.find(c => c.source === f || c.fallbackSource === f);
+  /** As colunas digitadas com `fallbackSource` (na Vale, só o combustível). */
+  const colunasComFallback = colunas.filter(c => c.source === 'manual' && !!c.fallbackSource);
+
   const nomeIdCliente = nomeDaColuna(ctx, idClienteCol, NOMES_HISTORICOS.idCliente);
   const nomeIdCurto = nomeDaColuna(ctx, idClienteCol, NOMES_HISTORICOS.idClienteCurto);
   const nomeDasColunas = ctx.template?.origin === 'db' ? `de ${ctx.template.label}` : NOMES_HISTORICOS.colunas;
@@ -271,7 +282,7 @@ export function buildPendencias(rows: MedicaoValeRow[], ctx: PendenciasContext):
     for (const a of r.avisos ?? []) {
       const simples = a.detalhe ? `${a.texto} (${a.detalhe})` : a.texto;
       if (!a.source) { p.push({ tipo: 'aviso', texto: simples }); continue; }
-      const col = [a.source, ...(a.fontes ?? [])].map(f => colunas.find(c => c.source === f)).find(Boolean);
+      const col = [a.source, ...(a.fontes ?? [])].map(colunaDoCampo).find(Boolean);
       if (!col) {
         if (a.mesmoSemColuna) p.push({ tipo: 'aviso', texto: simples });
         continue;
@@ -286,6 +297,23 @@ export function buildPendencias(rows: MedicaoValeRow[], ctx: PendenciasContext):
         continue;
       }
       p.push({ tipo: 'aviso', texto: `${a.texto}${sufixoCelula(ctx.sheet, col.key)}` });
+    }
+
+    // Valor DIGITADO (> 0) que substitui itens da medição (12/2026): na Vale,
+    // combustível digitado na turma com nota no card Combustível. Vale o
+    // digitado e os itens ficam fora da planilha — não bloqueia, mostra para
+    // quem quiser usar o da medição apagar o digitado.
+    for (const col of colunasComFallback) {
+      const valor = resolveManualValue(col, r.refs, ctx.templateValues, r.input);
+      if (valor.fonte !== 'demanda' || !col.fallbackSource) continue;
+      const daMedicao = Number(SOURCE_FIELDS[col.fallbackSource].get(r.input)) || 0;
+      if (daMedicao <= 0) continue;
+      const nome = nomeDaColuna(ctx, col, NOMES_HISTORICOS.combustivel);
+      const letra = letraDaColuna(ctx.sheet, col.key);
+      p.push({
+        tipo: 'aviso',
+        texto: `${nome} digitado (${moeda(valor.value)}) substitui ${moeda(daMedicao)} do card Combustível — apague o digitado para usar o da medição${letra ? ` (célula ${letra})` : ''}`,
+      });
     }
 
     // AVISOS

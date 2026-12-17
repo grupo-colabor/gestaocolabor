@@ -28,6 +28,7 @@
  */
 import { compileFormulaSpec, formulaLiteral, validateFormulaSpec } from './formula';
 import { SOURCE_FIELDS, isSourceField, type TemplateRowInput } from './sourceFields';
+import { parseMoneyBR } from '../../moneyBR';
 import { getTemplateValue, type TemplateValuesIndex, type TemplateValue } from './values';
 import type {
   HybridPart,
@@ -181,7 +182,8 @@ export function resolveFormula(
 
 /* ───────────────────────── valores manuais ───────────────────────── */
 
-export type ManualValueSource = 'demanda' | 'treinamento' | 'padrão' | 'vazio';
+/** 'medição' (12/2026): coluna com `fallbackSource` sem digitado > 0 — o valor vem dos itens da medição. */
+export type ManualValueSource = 'demanda' | 'treinamento' | 'medição' | 'padrão' | 'vazio';
 
 export interface ManualValueResolution {
   value: TemplateCellValue;
@@ -214,17 +216,35 @@ export const zeroNestaParte = (column: TemplateColumn, parte?: HybridPart): bool
   parte === 'ONLINE' && column.hybridOnline === 'zero';
 
 /**
+ * O digitado sobrescreve, na regra "só > 0" de `fallbackSource`? Lê pelo
+ * parser pt-BR (a grade grava número; texto só viria de gravação antiga).
+ * Vazio e 0 não sobrescrevem. Texto que o parser recusa (ilegível, ambíguo)
+ * SOBRESCREVE: a célula mostra o que está gravado, como antes, em vez de
+ * trocá-lo em silêncio pela soma da medição.
+ */
+function digitadoSobrescreve(v: TemplateValue | undefined): boolean {
+  const lido = parseMoneyBR(v);
+  return lido.ok ? lido.valor > 0 : lido.motivo !== 'vazio';
+}
+
+/**
  * O valor de uma coluna manual para uma linha: sobrescrita da demanda vence o
  * valor do treinamento, que vence o default, que vence o vazio. `fonte` é a
  * coluna "fonte do preço" da grade da prévia.
  *
  * Na parte ONLINE de uma híbrida, coluna de despesa vale 0 (a despesa saiu na
  * presencial) e o preço lê a chave da parte (`manualColumnKey`).
+ *
+ * Coluna com `fallbackSource` (o combustível da Vale, 12/2026): o digitado na
+ * turma só vale se for MAIOR QUE ZERO; 0 salvo ou vazio lê o campo da medição
+ * em `input` (fonte 'medição'); sem `input` (quem só quer saber se há
+ * digitado), cai no default como antes. A ordem é: digitado > 0 → medição → 0.
  */
 export function resolveManualValue(
   column: TemplateColumn,
   refs: ManualRefs,
-  values: TemplateValuesIndex
+  values: TemplateValuesIndex,
+  input?: TemplateRowInput
 ): ManualValueResolution {
   const presente = (v: TemplateValue | undefined): v is TemplateValue =>
     v !== undefined && v !== null && !(typeof v === 'string' && v.trim() === '');
@@ -232,7 +252,14 @@ export function resolveManualValue(
   if (zeroNestaParte(column, refs.parte)) return { value: 0, fonte: 'padrão' };
   const key = manualColumnKey(column, refs.parte);
 
-  if (column.persistScope === 'training') {
+  if (column.fallbackSource && column.persistScope === 'demand') {
+    const porDemanda = getTemplateValue(values, 'demand', refs.demandId, key);
+    if (digitadoSobrescreve(porDemanda)) return { value: porDemanda as TemplateValue, fonte: 'demanda' };
+    if (input && isSourceField(column.fallbackSource)) {
+      const daMedicao = SOURCE_FIELDS[column.fallbackSource].get(input);
+      if (!isEmpty(daMedicao)) return { value: daMedicao, fonte: 'medição' };
+    }
+  } else if (column.persistScope === 'training') {
     if (column.overrideScope === 'demand') {
       const porDemanda = getTemplateValue(values, 'demand', refs.demandId, key);
       if (presente(porDemanda)) return { value: porDemanda, fonte: 'demanda' };
@@ -389,8 +416,13 @@ export function resolveRowsSheet(
         };
       }
       let value: TemplateCellValue;
+      // Coluna digitada que caiu no campo da medição (`fallbackSource`): o
+      // amarelo de "item sem valor / suspeito" daquele campo vale para ela.
+      let conferirFallback = false;
       if (c.source === 'manual') {
-        value = resolveManualValue(c, r.refs, values).value;
+        const manual = resolveManualValue(c, r.refs, values, r.input);
+        value = manual.value;
+        conferirFallback = manual.fonte === 'medição' && !!c.fallbackSource && (r.input.conferir ?? []).includes(c.fallbackSource);
       } else if (c.source === 'constant') {
         const nome = c.constantName ?? c.key;
         const v = constants[nome];
@@ -421,7 +453,7 @@ export function resolveRowsSheet(
       }
       // Amarela também quando a linha pede conferência deste campo (item sem
       // valor / suspeito). Nunca na parte ONLINE da híbrida, que vale 0.
-      const conferir = isSourceField(c.source) && !zeroNestaParte(c, r.refs.parte) && (r.input.conferir ?? []).includes(c.source);
+      const conferir = conferirFallback || (isSourceField(c.source) && !zeroNestaParte(c, r.refs.parte) && (r.input.conferir ?? []).includes(c.source));
       return { ...base, value, highlight: (!!c.highlightWhenEmpty && isEmpty(value)) || conferir };
     });
   });

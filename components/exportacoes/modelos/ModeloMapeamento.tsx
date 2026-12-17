@@ -34,6 +34,7 @@ import type { TemplateFormat, TemplatePersistScope } from '../../../domain/expor
 import ModeloConta, { contaCompleta } from './ModeloConta';
 import ExportBanner from '../ExportBanner';
 import { converterValorFixo } from '../../../domain/exports/templates/manualInput';
+import { avisoCombustivelEmDobro } from '../../../domain/exports/templates/validate';
 
 const FORMATOS: { valor: TemplateFormat; label: string }[] = [
   { valor: 'text', label: 'Texto' },
@@ -97,6 +98,10 @@ const ModeloMapeamento: React.FC<{
 
   const configuradas = mapping.columns.filter(colunaConfigurada).length;
   const pendentes = mapping.columns.length - configuradas;
+  /** "Locomoção, inclui combustível" + "combustível" no mesmo modelo (o mesmo alerta da geração). */
+  const combustivelEmDobro = avisoCombustivelEmDobro(
+    mapping.columns.filter(c => c.origem === 'campo').map(c => ({ rotulo: c.header || c.key, campos: [c.campo] }))
+  );
 
   const colunasDisponiveis = useMemo(
     () => mapping.columns.map(c => ({ key: c.key, header: c.header })),
@@ -208,6 +213,13 @@ const ModeloMapeamento: React.FC<{
           </span>
         )}
       </div>
+
+      {combustivelEmDobro && (
+        <div data-aviso-combustivel className="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-5 py-3 text-xs font-bold flex items-start gap-2">
+          <AlertCircle size={14} className="shrink-0 mt-0.5" />
+          <span>{combustivelEmDobro}</span>
+        </div>
+      )}
 
       {/* ───────── colunas ───────── */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">

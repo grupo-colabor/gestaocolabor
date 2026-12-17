@@ -65,8 +65,14 @@ export const VALE_TURMAS_COLUMNS: TemplateColumn[] = [
     format: CURRENCY,
   },
   // Despesas: na híbrida saem UMA vez, na linha presencial (`hybridOnline`).
-  { key: 'locacao', header: 'Despesa reembolsável (locação veículo/táxi)', source: 'expenses.locomocao', format: CURRENCY, hybridOnline: 'zero' },
+  // Combustível (12/2026): a locação lê só o card Locomoção; o card
+  // Combustível vai para a coluna de combustível — total igual, sem duplicar.
+  { key: 'locacao', header: 'Despesa reembolsável (locação veículo/táxi)', source: 'expenses.locomocaoSemCombustivel', format: CURRENCY, hybridOnline: 'zero' },
   {
+    // Digitável por turma, com a MESMA chave de sempre. Sem valor > 0
+    // digitado, lê a soma dos itens reembolsáveis do card Combustível
+    // (`fallbackSource`); 0 salvo ou vazio = usa a medição. Para não cobrar
+    // uma nota, o caminho é o "Vale não reembolsa" no item.
     key: 'combustivel',
     header: 'Despesa reembolsável (combustível)',
     source: 'manual',
@@ -75,6 +81,7 @@ export const VALE_TURMAS_COLUMNS: TemplateColumn[] = [
     editable: true,
     persistScope: 'demand',
     hybridOnline: 'zero',
+    fallbackSource: 'expenses.combustivel',
   },
   { key: 'alimentacao', header: 'Despesa reembolsável (alimentação)', source: 'expenses.alimentacao', format: CURRENCY, hybridOnline: 'zero' },
   { key: 'hospedagem', header: 'Despesa reembolsável (hospedagem)', source: 'expenses.hospedagem', format: CURRENCY, hybridOnline: 'zero' },

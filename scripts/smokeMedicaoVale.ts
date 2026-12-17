@@ -72,7 +72,7 @@ const linha = (over: Partial<TemplateRowInput> = {}): TemplateRowInput => ({
   demandId: 'DEM-100', clientDemandId: 'SAP-1', companyName: 'Vale', trainingId: 'T_PRE',
   trainingName: 'NR 35', cargaHoraria: 16, local: 'Itabira', corredor: 'Sudeste', uf: 'MG',
   dataInicio: '2026-08-10', dataFim: '2026-08-11', horarioInicio: '08:00', horarioFim: '17:00', nDias: 2, statusCalculado: 'CONCLUIDA',
-  titulares: ['Titular'], despesas: { locomocao: 80, alimentacao: 50, hospedagem: 200, outros: 30, total: 360 },
+  titulares: ['Titular'], despesas: { locomocao: 80, locomocaoSemCombustivel: 80, combustivel: 0, alimentacao: 50, hospedagem: 200, outros: 30, total: 360 },
   medicaoStatus: 'PRONTA_FATURAMENTO', temMedicao: true, ...over,
 });
 const refs = (demandId: string, trainingId = 'T_PRE') => ({ demandId, trainingId });
@@ -198,7 +198,7 @@ console.log('\n[T] Resolvedor de template');
   const rH = resolveRowsSheet(hibSheet, [
     { input: linha({ demandId: 'DEM-H0' }), refs: refsH('DEM-H0') },
     { input: linha({ demandId: 'DEM-H1', cargaHoraria: 8 }), refs: refsH('DEM-H1', 'PRESENCIAL') },
-    { input: linha({ demandId: 'DEM-H1', cargaHoraria: 32, despesas: { locomocao: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 } }), refs: refsH('DEM-H1', 'ONLINE') },
+    { input: linha({ demandId: 'DEM-H1', cargaHoraria: 32, despesas: { locomocao: 0, locomocaoSemCombustivel: 0, combustivel: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 } }), refs: refsH('DEM-H1', 'ONLINE') },
     { input: linha({ demandId: 'DEM-H2' }), refs: refsH('DEM-H2') },
   ], hibValues);
   eq('anexo por TURMA: as duas partes repetem o número e a seguinte não pula', rH.rows.map(r => r[0].value), [1, 2, 2, 3]);

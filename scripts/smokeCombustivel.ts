@@ -1,6 +1,15 @@
 /**
  * Smoke da categoria Combustível no Painel de Medição (dez/2026).
  *
+ *   [A] Medição Vale: o item do card Combustível sai na coluna M (combustível)
+ *       e não na L (locação); "não reembolsa" fica fora; na híbrida sai uma
+ *       vez, na linha presencial; sem arredondar. Combustível DIGITADO na
+ *       turma só vale se for > 0 (e gera aviso quando há itens no card); 0
+ *       salvo ou vazio = soma dos itens. BM: o total é o mesmo com o item em
+ *       Locomoção ou em Combustível. Amarelo e aviso de valor a conferir vão
+ *       para a coluna M. Modelo por empresa: "locomoção, inclui combustível"
+ *       continua incluindo; os campos novos existem; os dois juntos geram
+ *       alerta no modelo.
  *   [B] fora da Medição Vale, combustível CONTA COMO LOCOMOÇÃO: a mesma
  *       medição com o item em Locomoção ou em Combustível dá o mesmo número
  *       no painel, nas quebras, no Dashboard (cards, somas por categoria,
@@ -31,7 +40,18 @@ import { apareceNoPainel, prepararItensParaSalvar } from '../domain/expenseItemS
 import { listNonReimbursableByDemand } from '../domain/nonReimbursableExpenses';
 import { buildDespesasRows, CATEGORIA_DESPESA_OPTIONS } from '../domain/exports/datasets/despesas';
 import { capturarSuperficies, fixtureNumerica } from './valorMonetarioSuperficies';
-import { capturarRetratoVale, formatarRetrato, primeiraDiferenca, RETRATO_ARQUIVO } from './retratoMedicaoVale';
+import { capturarRetratoVale, formatarRetrato, primeiraDiferenca, RETRATO_ARQUIVO, SHEET_MODELO_EMPRESA } from './retratoMedicaoVale';
+import { buildMedicaoValeRows, toRowsSheetInput } from '../domain/exports/datasets/medicaoVale';
+import { buildBm } from '../domain/exports/datasets/medicaoValeBm';
+import { buildPendencias } from '../domain/exports/pendencias';
+import { VALE_TEMPLATE } from '../domain/exports/templates/vale';
+import { VALE_BM_TEMPLATE } from '../domain/exports/templates/vale-bm';
+import { resolveManualValue, resolveRowsSheet } from '../domain/exports/templates/resolve';
+import { SOURCE_FIELDS } from '../domain/exports/templates/sourceFields';
+import { avisoCombustivelEmDobro, validarTemplate } from '../domain/exports/templates/validate';
+import { indexTemplateValues } from '../domain/exports/templates/values';
+import type { TemplateSheet } from '../domain/exports/templates/types';
+import { buildValeFixtureSource, demandaVale, medicao } from './smokeMedicaoValeDatasets';
 
 let falhas = 0;
 let total = 0;
@@ -47,6 +67,187 @@ const ler = (p: string) => fs.readFileSync(p, 'utf8');
 const contar = (s: string, trecho: string) => s.split(trecho).length - 1;
 
 const gravar = process.argv.includes('--gravar-retrato');
+
+/* ─────────────────────────── [A] Medição Vale ─────────────────────────── */
+
+/**
+ * Agosto/2026, Sudeste, seis turmas. `cat` = categoria dos itens de
+ * combustível (a mesma medição com eles em Locomoção é a comparação do BM e
+ * do modelo por empresa). `digitados` = combustível digitado na turma.
+ *   DEM-300  151,97 (texto) + 46,95 + 30 "não reembolsa" no card; 80 em Locomoção; café 10
+ *   DEM-301  25 no card                       (digitado 0 no cenário principal)
+ *   DEM-302  25 no card                       (digitado 50)
+ *   DEM-303  híbrida: 40 no card, 15 em Locomoção
+ *   DEM-304  só Locomoção 60                  (digitado 50)
+ *   DEM-305  notinha SEM valor no card; 20 em Locomoção
+ */
+function fixtureA(cat: 'COMBUSTIVEL' | 'LOCOMOCAO', digitados: Record<string, number | string> = {}) {
+  const base = buildValeFixtureSource();
+  const dia = (id: string, ini: string, fim: string, over: any = {}) =>
+    demandaVale({ id, startDate: `2026-08-${ini}T08:00`, endDate: `2026-08-${fim}T17:00`, ...over });
+  const demands = [
+    dia('DEM-300', '03', '04'), dia('DEM-301', '05', '05'), dia('DEM-302', '06', '06'),
+    dia('DEM-303', '07', '08', { trainingId: 'T_HIB' }), dia('DEM-304', '10', '10'), dia('DEM-305', '11', '11'),
+  ];
+  const measurements = [
+    medicao('DEM-300', { attachments: [
+      { id: 'a1', name: 'posto.jpg', url: 'https://storage/p.jpg', type: 'image/jpeg', category: cat, value: '151,97' },
+      { id: 'a2', name: 'Lançamento Avulso', url: '#', type: 'text/plain', category: cat, value: 46.95 },
+      { id: 'a3', name: 'Lançamento Avulso', url: '#', type: 'text/plain', category: cat, value: 30, reembolsavel: false },
+      { id: 'a4', category: 'LOCOMOCAO', value: 80 },
+      { id: 'a5', category: 'CAFE', value: 10 },
+    ] }),
+    medicao('DEM-301', { attachments: [{ id: 'b1', category: cat, value: 25 }] }),
+    medicao('DEM-302', { attachments: [{ id: 'c1', category: cat, value: 25 }] }),
+    medicao('DEM-303', { attachments: [{ id: 'd1', category: cat, value: 40 }, { id: 'd2', category: 'LOCOMOCAO', value: 15 }] }),
+    medicao('DEM-304', { attachments: [{ id: 'e1', category: 'LOCOMOCAO', value: 60 }] }),
+    medicao('DEM-305', { attachments: [
+      { id: 'f1', name: 'cupom.pdf', url: 'https://storage/c.pdf', type: 'application/pdf', category: cat, value: 0 },
+      { id: 'f2', category: 'LOCOMOCAO', value: 20 },
+    ] }),
+  ];
+  const instructorAllocations = demands.map((d, i) => ({ id: `RA-${i}`, demandId: d.id, instructorId: 'INS-T', startDate: d.startDate, endDate: d.endDate }));
+  const templateValues = indexTemplateValues([
+    { scope: 'training', column_key: 'precoHH', training_id: 'T_PRE', demand_id: null, value: 120 },
+    { scope: 'training', column_key: 'precoHHPresencial', training_id: 'T_HIB', demand_id: null, value: 290 },
+    { scope: 'training', column_key: 'precoHHOnline', training_id: 'T_HIB', demand_id: null, value: 200 },
+    ...Object.entries(digitados).map(([demand_id, value]) => ({ scope: 'demand', column_key: 'combustivel', training_id: null, demand_id, value })),
+  ] as any);
+  return { ...base, demands, measurements, instructorAllocations, templateValues };
+}
+
+/** A Medição Vale (aba Turmas), as pendências, um modelo por empresa e o BM de uma fonte. */
+function valeDe(src: any) {
+  const rows = buildMedicaoValeRows(src);
+  const elegiveis = rows.filter(r => r.elegivelTurmas);
+  const sheet = VALE_TEMPLATE.sheets[0] as TemplateSheet;
+  const linhas = toRowsSheetInput(elegiveis, VALE_TEMPLATE);
+  const res = resolveRowsSheet(sheet, linhas, src.templateValues);
+  const iCol = (key: string) => res.columns.findIndex(c => c.key === key);
+  const linha = (dem: string, parte?: string) => linhas.findIndex(l => l.refs.demandId === dem && (parte === undefined || l.refs.parte === parte));
+  const cel = (dem: string, key: string, parte?: string): any => res.rows[linha(dem, parte)]?.[iCol(key)] ?? null;
+  const fonteM = (dem: string, parte?: string) => {
+    const l = linhas[linha(dem, parte)];
+    return l ? resolveManualValue(sheet.columns.find(c => c.key === 'combustivel')!, l.refs, src.templateValues, l.input).fonte : null;
+  };
+  const pend = buildPendencias(rows, {
+    sheet, template: VALE_TEMPLATE, templateValues: src.templateValues, logisticAllocations: [], logisticBlocks: [],
+  });
+  const avisos = (dem: string) => (pend.find(p => p.demand.id === dem)?.pendencias ?? []).map(p => p.texto);
+  const modelo = (s: TemplateSheet) => resolveRowsSheet(s, toRowsSheetInput(elegiveis, undefined), src.templateValues);
+  const bm = buildBm(elegiveis, src.templateValues, VALE_BM_TEMPLATE, { corredor: 'Sudeste' });
+  return { res, cel, fonteM, avisos, modelo, bm, linhas };
+}
+
+const somaBm = (bm: any) => bm.minas.reduce((a: number, m: any) => a + m.totalDespesas, 0);
+const valoresDoModelo = (r: any) => r.rows.map((l: any[]) => l.map(c => [c?.value ?? null, !!c?.highlight]));
+
+console.log('[A] Medição Vale: card Combustível na coluna M');
+{
+  const digitados = { 'DEM-301': 0, 'DEM-302': 50, 'DEM-304': 50 };
+  const C = valeDe(fixtureA('COMBUSTIVEL', digitados));
+  const L = valeDe(fixtureA('LOCOMOCAO', digitados));
+
+  eq(['locacao', 'combustivel'].map(k => C.res.columns.find(c => c.key === k)?.letter), ['L', 'M'], 'colunas: locação em L, combustível em M');
+
+  // (a) o item de Combustível vai para M, não para L; "não reembolsa" fica fora; sem arredondar.
+  eq(C.cel('DEM-300', 'locacao')?.value, 80, 'DEM-300: L = só o card Locomoção (80)');
+  eq(C.cel('DEM-300', 'combustivel')?.value, 151.97 + 46.95, 'DEM-300: M = 151,97 + 46,95 do card Combustível (o 30 "não reembolsa" fica fora)');
+  ok(C.cel('DEM-300', 'combustivel')?.value !== 198.92, 'DEM-300: M é a soma crua (198.92000000000002), sem arredondar no cálculo');
+  ok(C.avisos('DEM-300').some(t => /^Item não reembolsável fora das colunas da Vale \(R\$\s30,00\)$/.test(t)), 'DEM-300: o "não reembolsa" do card Combustível avisa que ficou fora');
+  eq(C.cel('DEM-300', 'alimentacao')?.value, 10, 'DEM-300: alimentação não muda');
+  eq([L.cel('DEM-300', 'locacao')?.value, L.cel('DEM-300', 'combustivel')?.value], [151.97 + 46.95 + 80, 0], 'mesma medição com os itens em Locomoção: tudo em L, M = 0 (a planilha de antes)');
+
+  // 0 salvo ou vazio = soma dos itens; só > 0 sobrescreve.
+  eq([C.cel('DEM-300', 'combustivel')?.value, C.fonteM('DEM-300')], [151.97 + 46.95, 'medição'], 'vazio: M lê o card Combustível (fonte "medição")');
+  eq([C.cel('DEM-301', 'combustivel')?.value, C.fonteM('DEM-301')], [25, 'medição'], '0 salvo NÃO sobrescreve: M = 25 do card (fonte "medição")');
+  eq([C.cel('DEM-302', 'combustivel')?.value, C.fonteM('DEM-302')], [50, 'demanda'], 'digitado 50 (> 0) sobrescreve os 25 do card');
+  eq(C.cel('DEM-302', 'locacao')?.value, 0, 'DEM-302: o item do card não vai para L quando o digitado vence');
+  const substitui = C.avisos('DEM-302').filter(t => t.includes('substitui'));
+  eq(substitui.length, 1, 'DEM-302: um aviso de digitado que substitui o card');
+  ok(/^Combustível digitado \(R\$\s50,00\) substitui R\$\s25,00 do card Combustível — apague o digitado para usar o da medição \(célula M\)$/.test(substitui[0] ?? ''),
+    'DEM-302: texto do aviso com os dois valores e a célula M', substitui[0]);
+  ok(!C.avisos('DEM-301').some(t => t.includes('substitui')) && !C.avisos('DEM-300').some(t => t.includes('substitui')), '0 salvo e vazio: nenhum aviso de "substitui"');
+  eq([C.cel('DEM-304', 'combustivel')?.value, C.fonteM('DEM-304')], [50, 'demanda'], 'DEM-304: digitado 50 sem item no card vale como sempre');
+  ok(!C.avisos('DEM-304').some(t => t.includes('substitui')), 'DEM-304: sem item no card, sem aviso de "substitui"');
+  const vazioTexto = valeDe(fixtureA('COMBUSTIVEL', { 'DEM-301': '' }));
+  eq([vazioTexto.cel('DEM-301', 'combustivel')?.value, vazioTexto.fonteM('DEM-301')], [25, 'medição'], 'texto vazio salvo = vazio: M = 25 do card');
+  const textoZero = valeDe(fixtureA('COMBUSTIVEL', { 'DEM-301': '0,00', 'DEM-302': '50,00' }));
+  eq([textoZero.cel('DEM-301', 'combustivel')?.value, textoZero.fonteM('DEM-301'), textoZero.fonteM('DEM-302')], [25, 'medição', 'demanda'],
+    'texto gravado lido pelo parser pt-BR: "0,00" = 0 (usa a medição), "50,00" > 0 sobrescreve');
+  const ilegivel = valeDe(fixtureA('COMBUSTIVEL', { 'DEM-301': 'abc' }));
+  eq([ilegivel.cel('DEM-301', 'combustivel')?.value, ilegivel.fonteM('DEM-301')], ['abc', 'demanda'],
+    'texto gravado ilegível NÃO vira a soma em silêncio: a célula mostra o gravado, como antes');
+  eq(resolveManualValue(VALE_TEMPLATE.sheets[0].columns.find(c => c.key === 'combustivel')!, C.linhas[0].refs, indexTemplateValues([] as any)).value, 0,
+    'sem a linha da medição (quem só pergunta pelo digitado): o padrão 0 de sempre');
+
+  // Híbrida: uma vez, na presencial.
+  eq([C.cel('DEM-303', 'locacao', 'PRESENCIAL')?.value, C.cel('DEM-303', 'combustivel', 'PRESENCIAL')?.value], [15, 40], 'híbrida: L = 15 e M = 40 na linha presencial');
+  eq([C.cel('DEM-303', 'locacao', 'ONLINE')?.value, C.cel('DEM-303', 'combustivel', 'ONLINE')?.value], [0, 0], 'híbrida: L = 0 e M = 0 na linha online (despesa sai uma vez)');
+
+  // Valor a conferir: amarelo e aviso na coluna M, não na L.
+  eq([C.cel('DEM-305', 'combustivel')?.highlight, !!C.cel('DEM-305', 'locacao')?.highlight], [true, false], 'notinha sem valor no card Combustível: M amarela, L não');
+  ok(C.avisos('DEM-305').includes('Notinha sem valor em Combustível (1 item · célula M)'), 'aviso "Notinha sem valor em Combustível (… · célula M)"', JSON.stringify(C.avisos('DEM-305')));
+  ok(!C.avisos('DEM-305').some(t => t.startsWith('Notinha sem valor em Locomoção')), '…e nada de aviso em Locomoção');
+  eq([!!L.cel('DEM-305', 'combustivel')?.highlight, L.cel('DEM-305', 'locacao')?.highlight], [false, true], 'a mesma notinha em Locomoção: L amarela, M não (como antes)');
+  ok(!C.cel('DEM-301', 'combustivel')?.highlight, 'M lida da medição sem valor a conferir não fica amarela');
+
+  // BM: com o item em Locomoção ou em Combustível, o mesmo total — nada some, nada duplica.
+  const semDig = valeDe(fixtureA('COMBUSTIVEL'));
+  const semDigL = valeDe(fixtureA('LOCOMOCAO'));
+  eq(semDig.bm.minas.map((m: any) => [m.mina, m.totalTreinamentos, m.totalDespesas]), semDigL.bm.minas.map((m: any) => [m.mina, m.totalTreinamentos, m.totalDespesas]),
+    'BM: mesmos totais com o item em Combustível ou em Locomoção (sem digitado)');
+  const reembolsaveis = (151.97 + 46.95 + 80 + 10) + 25 + 25 + (40 + 15) + 60 + 20;
+  ok(Math.abs(somaBm(semDig.bm) - reembolsaveis * 1.2) < 1e-9, 'BM: despesas = Σ reembolsáveis × 1,2 (combustível conta uma vez)', `${somaBm(semDig.bm)} × ${reembolsaveis * 1.2}`);
+  ok(Math.abs(somaBm(C.bm) - somaBm(semDig.bm) - (50 - 25 + 50) * 1.2) < 1e-9, 'BM: digitado > 0 substitui o card (DEM-302: 50 no lugar de 25; DEM-304: +50), o 0 da DEM-301 não muda nada');
+
+  // Modelo por empresa: "locomoção, inclui combustível" continua incluindo.
+  eq(valoresDoModelo(C.modelo(SHEET_MODELO_EMPRESA)), valoresDoModelo(L.modelo(SHEET_MODELO_EMPRESA)),
+    'modelo por empresa com "locomoção, inclui combustível": mesmas células (e amarelos) com o item em Combustível ou em Locomoção');
+  const novo = { ...SHEET_MODELO_EMPRESA, columns: [
+    { key: 'dem', header: 'Demanda', source: 'demand.id', format: 'text' },
+    { key: 'sem', header: 'Locomoção', source: 'expenses.locomocaoSemCombustivel', format: 'currency' },
+    { key: 'cmb', header: 'Combustível', source: 'expenses.combustivel', format: 'currency' },
+  ], totals: { sumColumns: ['sem', 'cmb'] } } as TemplateSheet;
+  const m = C.modelo(novo);
+  const lin300 = m.rows.find((l: any[]) => l[0]?.value === 'DEM-300');
+  eq(lin300?.slice(1).map((c: any) => c.value), [80, 151.97 + 46.95], 'modelo com os campos novos: locomoção sem combustível = 80, combustível = 151,97 + 46,95');
+  eq(['expenses.locomocao', 'expenses.locomocaoSemCombustivel', 'expenses.combustivel'].map(f => (SOURCE_FIELDS as any)[f]?.label),
+    ['Despesa: locomoção, inclui combustível (reembolsável)', 'Despesa: locomoção sem combustível (reembolsável)', 'Despesa: combustível (reembolsável)'],
+    'catálogo: os três campos de locomoção com rótulos que dizem o que somam');
+}
+
+console.log('[A] alerta de combustível em duas colunas no modelo');
+{
+  const col = (rotulo: string, ...campos: string[]) => ({ rotulo, campos });
+  const t = avisoCombustivelEmDobro([col('Loc', 'expenses.locomocao'), col('Comb', 'expenses.combustivel')]);
+  ok(!!t && t.includes('«Loc»') && t.includes('«Comb»') && t.includes('duas vezes') && t.includes('locomoção sem combustível'), 'inclui + combustível: alerta que sugere "locomoção sem combustível"', String(t));
+  eq([
+    avisoCombustivelEmDobro([col('Loc', 'expenses.locomocao')]),
+    avisoCombustivelEmDobro([col('Sem', 'expenses.locomocaoSemCombustivel'), col('Comb', 'expenses.combustivel')]),
+    avisoCombustivelEmDobro([col('Loc', 'expenses.locomocao'), col('Tot', 'expenses.total')]),
+  ], [null, null, null], 'sem alerta: só "inclui", "sem" + combustível, "inclui" + total');
+  ok(!!avisoCombustivelEmDobro([col('Loc', 'expenses.locomocao'), col('M', 'manual', 'expenses.combustivel')]), 'coluna digitada que cai no combustível (fallbackSource) também conta');
+
+  const problemas = (sheet: any) => validarTemplate({ ...VALE_TEMPLATE, sheets: [sheet] } as any);
+  const vale = validarTemplate(VALE_TEMPLATE as any);
+  ok(!vale.problemas.some(p => p.key.startsWith('combustivel-em-dobro')), 'a Medição Vale de hoje não gera o alerta');
+  const valeRevertida = problemas({ ...VALE_TEMPLATE.sheets[0], columns: VALE_TEMPLATE.sheets[0].columns.map(c => (c.key === 'locacao' ? { ...c, source: 'expenses.locomocao' } : c)) });
+  const alerta = valeRevertida.problemas.find(p => p.key.startsWith('combustivel-em-dobro'));
+  ok(alerta?.severidade === 'alerta' && valeRevertida.podeGerar, 'locação de volta a "inclui combustível" + coluna M: alerta (não bloqueia)', JSON.stringify(alerta));
+  const dobro = problemas({ ...SHEET_MODELO_EMPRESA, columns: [...SHEET_MODELO_EMPRESA.columns, { key: 'cmb', header: 'Combustível', source: 'expenses.combustivel', format: 'currency' }] });
+  ok(dobro.problemas.some(p => p.key.startsWith('combustivel-em-dobro') && p.severidade === 'alerta'), 'modelo por empresa com os dois campos: alerta');
+  ok(!problemas(SHEET_MODELO_EMPRESA).problemas.some(p => p.key.startsWith('combustivel-em-dobro')), 'modelo por empresa de antes (só "inclui"): sem alerta');
+}
+
+console.log('[A] guardas de fonte (telas)');
+{
+  const grade = ler('components/exportacoes/GradeEditavel.tsx');
+  ok(grade.includes('resolveManualValue(col, { ...r.refs, parte }, values, r.input)'), 'grade da Medição: a célula por turma passa a linha (mostra a soma do card como dica)');
+  eq(contar(ler('components/exportacoes/modelos/ModeloConferencia.tsx'), 'linha.refs, values, linha.input)'), 2, 'conferência do modelo: as duas leituras de valor digitado passam a linha');
+  const mapa = ler('components/exportacoes/modelos/ModeloMapeamento.tsx');
+  ok(mapa.includes('avisoCombustivelEmDobro(') && mapa.includes('data-aviso-combustivel'), 'tela de mapeamento: o mesmo alerta enquanto a pessoa configura');
+}
 
 /* ─────────────────────────── fixture do [B] ─────────────────────────── */
 

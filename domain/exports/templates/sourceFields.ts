@@ -55,8 +55,21 @@ export interface TemplateRowInput {
   statusCalculado: string;
   /** Nomes dos titulares, na ordem do rateio. */
   titulares: string[];
-  /** Despesas REEMBOLSÁVEIS nos quatro buckets do painel. */
-  despesas: { locomocao: number; alimentacao: number; hospedagem: number; outros: number; total: number };
+  /**
+   * Despesas REEMBOLSÁVEIS nos quatro buckets do painel — `locomocao` INCLUI
+   * combustível, como no painel — mais o recorte de Locomoção por card
+   * (12/2026): `locomocaoSemCombustivel` (card Locomoção) e `combustivel`
+   * (card Combustível), somados direto dos itens (nunca por subtração).
+   */
+  despesas: {
+    locomocao: number;
+    locomocaoSemCombustivel: number;
+    combustivel: number;
+    alimentacao: number;
+    hospedagem: number;
+    outros: number;
+    total: number;
+  };
   /**
    * Campos do catálogo cuja célula sai AMARELA nesta linha: a categoria tem
    * item que entra na medição do cliente sem valor (0/ausente), com valor
@@ -89,6 +102,8 @@ export type SourceField =
   | 'training.modalidade'
   | 'people.titulares'
   | 'expenses.locomocao'
+  | 'expenses.locomocaoSemCombustivel'
+  | 'expenses.combustivel'
   | 'expenses.alimentacao'
   | 'expenses.hospedagem'
   | 'expenses.outros'
@@ -141,7 +156,12 @@ export const SOURCE_FIELDS: Record<SourceField, SourceFieldDef> = {
   'training.modalidade': { label: 'Modalidade', grupo: 'Treinamento', get: r => r.modalidade ?? null },
   // Sem titular (online EAD, ou turma que ainda não tem) sai como null: célula vazia, não texto vazio.
   'people.titulares': { label: 'Instrutor(es) titular(es)', grupo: 'Pessoas', get: r => r.titulares.join(TITULARES_SEPARATOR) || null },
-  'expenses.locomocao': { label: 'Despesa: locomoção (reembolsável)', grupo: 'Despesas', get: r => r.despesas.locomocao },
+  // Locomoção (12/2026): o campo de sempre continua INCLUINDO combustível —
+  // nenhum modelo salvo muda de número. Quem quer separar usa os dois de baixo
+  // (e o mapeamento avisa se "inclui" e "combustível" estiverem no mesmo modelo).
+  'expenses.locomocao': { label: 'Despesa: locomoção, inclui combustível (reembolsável)', grupo: 'Despesas', get: r => r.despesas.locomocao },
+  'expenses.locomocaoSemCombustivel': { label: 'Despesa: locomoção sem combustível (reembolsável)', grupo: 'Despesas', get: r => r.despesas.locomocaoSemCombustivel },
+  'expenses.combustivel': { label: 'Despesa: combustível (reembolsável)', grupo: 'Despesas', get: r => r.despesas.combustivel },
   'expenses.alimentacao': { label: 'Despesa: alimentação (reembolsável)', grupo: 'Despesas', get: r => r.despesas.alimentacao },
   'expenses.hospedagem': { label: 'Despesa: hospedagem (reembolsável)', grupo: 'Despesas', get: r => r.despesas.hospedagem },
   'expenses.outros': { label: 'Despesa: outros (reembolsável)', grupo: 'Despesas', get: r => r.despesas.outros },

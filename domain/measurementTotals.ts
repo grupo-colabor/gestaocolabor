@@ -620,7 +620,7 @@ export function aggregatePanelExpenseBreakdown(
  * `computeClientMeasurementExpenses` é o único lugar que a aplica. Quem chama:
  *
  *   • `buildMedicaoValeRows` (domain/exports/datasets/medicaoVale.ts), uma vez
- *     por demanda — vira `input.despesas` (colunas L, N, O, P) e
+ *     por demanda — vira `input.despesas` (colunas L, M, N, O, P) e
  *     `naoReembolsavelExcluido` (o aviso do painel);
  *   • o BM NÃO lê anexo nenhum: os números dele saem das células da MESMA
  *     resolução da aba Turmas (`turmasNumeros` em medicaoValeBm.ts), e o
@@ -641,7 +641,13 @@ export function aggregatePanelExpenseBreakdown(
  *
  * Valor digitado em Campos manuais (measurement_template_values — na Vale, o
  * combustível e o % de despesa) não passa por aqui: é número digitado para a
- * turma, sem item por trás, e continua valendo como está.
+ * turma, sem item por trás.
+ *
+ * COMBUSTÍVEL (12/2026): o card Combustível entra aqui como qualquer item —
+ * `combustivel` abaixo, com a mesma regra do "não reembolsa". Na Vale, a
+ * coluna de combustível lê esse número quando a turma não tem valor > 0
+ * digitado (0 salvo ou vazio = usa a medição; só > 0 sobrescreve — ver
+ * `resolveManualValue`), e a coluna de locação lê `locomocaoSemCombustivel`.
  * ────────────────────────────────────────────────────────────────────────── */
 
 /**
@@ -664,6 +670,15 @@ export interface ClientMeasurementExpenses {
   naoReembolsavelExcluido: number;
   /** Quantos itens ficaram fora. */
   itensExcluidos: number;
+  /**
+   * O bucket Locomoção de `entram` partido pelos dois cards (12/2026), cada
+   * parte somada DIRETO dos itens (nunca por subtração, que criaria resto de
+   * ponto flutuante): card Locomoção e card Combustível. Na Vale, colunas de
+   * locação e de combustível. Sem item de Combustível, `locomocaoSemCombustivel`
+   * é `entram.locomocao` bit a bit (os mesmos itens, na mesma ordem).
+   */
+  locomocaoSemCombustivel: number;
+  combustivel: number;
   /** Todos os itens, como o painel soma (referência para conferência). */
   todas: PanelExpenseBreakdown;
 }
@@ -686,10 +701,18 @@ export function computeClientMeasurementExpenses(
   const entram = computePanelExpenseBreakdown(m, { itemFilter: entraNaMedicaoDoCliente });
   const fora = computePanelExpenseBreakdown(m, { itemFilter: isNaoReembolsavel });
   const todas = computePanelExpenseBreakdown(m);
+  // Locomoção por card: o MESMO percurso e o mesmo filtro de "entra", com a
+  // categoria a mais. Só LOCOMOCAO e COMBUSTIVEL caem no bucket locomocao.
+  const doCard = (combustivel: boolean) =>
+    computePanelExpenseBreakdown(m, {
+      itemFilter: a => entraNaMedicaoDoCliente(a) && (a?.category === 'COMBUSTIVEL') === combustivel,
+    }).locomocao;
   return {
     entram,
     naoReembolsavelExcluido: centavos(fora.total),
     itensExcluidos: fora.itens,
+    locomocaoSemCombustivel: doCard(false),
+    combustivel: doCard(true),
     todas,
   };
 }

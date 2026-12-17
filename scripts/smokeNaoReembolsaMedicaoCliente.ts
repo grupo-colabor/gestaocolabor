@@ -208,7 +208,7 @@ export async function runNaoReembolsaValeChecks(t: NrTools): Promise<number> {
     const rows = buildMedicaoValeRows(src);
     const r = rows[0];
     check('DEM-1297 é elegível para a aba Turmas', r.elegivelTurmas);
-    eq('DEM-1297: despesas da linha = só o combustível', r.input.despesas, { locomocao: 151.97, alimentacao: 0, hospedagem: 0, outros: 0, total: 151.97 });
+    eq('DEM-1297: despesas da linha = só o combustível', r.input.despesas, { locomocao: 151.97, locomocaoSemCombustivel: 151.97, combustivel: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 151.97 });
     perto('DEM-1297: naoReembolsavelExcluido = R$ 180,89', r.naoReembolsavelExcluido, 180.89);
     perto('DEM-1297: despesasTotalTodas = R$ 332,86 (referência do painel)', r.despesasTotalTodas, 332.86);
 
@@ -281,7 +281,7 @@ export async function runNaoReembolsaValeChecks(t: NrTools): Promise<number> {
     const src = fonteNr([dem1297()], [m]);
     const rows = buildMedicaoValeRows(src);
     eq('v2: despesas = combustível + hospedagem do participante + jantar do acompanhante',
-      rows[0].input.despesas, { locomocao: 151.97, alimentacao: 35, hospedagem: 200, outros: 0, total: 386.97 });
+      rows[0].input.despesas, { locomocao: 151.97, locomocaoSemCombustivel: 151.97, combustivel: 0, alimentacao: 35, hospedagem: 200, outros: 0, total: 386.97 });
     perto('v2: excluído = 46,95 + 40 + 58,98 + 74,96 = R$ 220,89', rows[0].naoReembolsavelExcluido, 220.89);
     const [l] = planilha(rows, src.templateValues);
     eq('v2: L / N / O na planilha', [l.L, l.N, l.O], [151.97, 35, 200]);
@@ -348,7 +348,7 @@ export async function runNaoReembolsaValeChecks(t: NrTools): Promise<number> {
     const src = fonteNr([dem1297()], [med1297({ attachments: itens, otherExpenses: [{ id: 'O1', description: 'Pedágio', value: '' }] })]);
     const rows = buildMedicaoValeRows(src);
     eq('seis categorias: só o reembolsável de cada uma entra',
-      rows[0].input.despesas, { locomocao: 151.97, alimentacao: 85, hospedagem: 300, outros: 25, total: 561.97 });
+      rows[0].input.despesas, { locomocao: 151.97, locomocaoSemCombustivel: 151.97, combustivel: 0, alimentacao: 85, hospedagem: 300, outros: 25, total: 561.97 });
     perto('seis categorias: excluído = 100 + 46,95 + 5 + 20 + 15 + 12', rows[0].naoReembolsavelExcluido, 198.95);
     const [l] = planilha(rows, src.templateValues);
     eq('seis categorias: L / N / O / P', [l.L, l.N, l.O, l.P], [151.97, 85, 300, 25]);

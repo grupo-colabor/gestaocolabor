@@ -24,6 +24,7 @@ export type EdicaoPendente = {
 const FONTE_LABEL: Record<ManualValueSource, string> = {
   demanda: 'sobrescrito',
   treinamento: 'treinamento',
+  medição: 'medição',
   padrão: 'padrão',
   vazio: 'vazio',
 };
@@ -31,6 +32,7 @@ const FONTE_LABEL: Record<ManualValueSource, string> = {
 const FONTE_CLASS: Record<ManualValueSource, string> = {
   demanda: 'bg-blue-100 text-blue-700',
   treinamento: 'bg-slate-100 text-slate-600',
+  medição: 'bg-slate-100 text-slate-600',
   padrão: 'bg-slate-100 text-slate-600',
   vazio: 'bg-yellow-100 text-yellow-800',
 };
@@ -448,7 +450,10 @@ const GradeEditavel: React.FC<{
                         return (
                           <td key={col.key} className="p-2 min-w-[120px] space-y-1">
                             {colPartes.map(parte => {
-                              const atual = resolveManualValue(col, { ...r.refs, parte }, values);
+                              // Com `r.input`: a coluna com `fallbackSource` (o combustível)
+                              // mostra a soma do card Combustível como dica; 0 salvo
+                              // não é "próprio" (0 = usa a medição).
+                              const atual = resolveManualValue(col, { ...r.refs, parte }, values, r.input);
                               const proprio = atual.fonte === 'demanda' ? atual.value : null;
                               const chaveCol = manualColumnKey(col, parte);
                               const exibido = show(col, proprio);
@@ -464,7 +469,9 @@ const GradeEditavel: React.FC<{
                                       defaultValue={erro?.raw ?? exibido}
                                       placeholder={col.format === 'text' ? '' : show(col, atual.value) || '—'}
                                       aria-invalid={!!erro}
-                                      title={erro?.mensagem}
+                                      title={erro?.mensagem ?? (col.fallbackSource
+                                        ? 'Vazio ou 0 = soma dos itens reembolsáveis do card Combustível da medição. Digite um valor maior que zero só para substituir.'
+                                        : undefined)}
                                       onBlur={e => aoSair('demand', r.demand.id, chaveCol, col, e.target.value, exibido, proprio)}
                                     />
                                   </span>

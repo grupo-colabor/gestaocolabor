@@ -49,6 +49,8 @@ function check(nome: string, condicao: boolean, detalhe = '') {
 }
 
 /* ────────────────────────── fixtures: 60 turmas ────────────────────────── */
+/** Despesas da linha (TemplateRowInput): a coluna de combustível lê a soma do card como dica (12/2026). */
+const DESPESAS = { locomocao: 0, locomocaoSemCombustivel: 0, combustivel: 0, alimentacao: 0, hospedagem: 0, outros: 0, total: 0 };
 const rows: any[] = Array.from({ length: 60 }, (_, i) => {
   const id = `DEM-${String(1000 + i)}`;
   return {
@@ -57,7 +59,7 @@ const rows: any[] = Array.from({ length: 60 }, (_, i) => {
     trainingId: 'T_PRE',
     input: {
       demandId: id, clientDemandId: `SAP-${i}`, trainingName: 'NR 35', titulares: ['Titular'],
-      dataInicio: '2026-08-10', local: 'Brucutu',
+      dataInicio: '2026-08-10', local: 'Brucutu', despesas: DESPESAS,
     },
   };
 });
@@ -141,9 +143,9 @@ console.log('\n[GRADE] híbrida: dois preços por treinamento e por turma');
   const rowsH: any[] = [
     { demand: { id: 'DEM-H1' }, refs: { trainingId: 'T_HIB', demandId: 'DEM-H1' }, trainingId: 'T_HIB',
       hibrida: { ok: true, presencial: 8, online: 32, hours: 40 },
-      input: { demandId: 'DEM-H1', clientDemandId: 'SAP-H1', trainingName: 'NR 20 Intermediário', titulares: ['Titular'], dataInicio: '2026-08-10' } },
+      input: { demandId: 'DEM-H1', clientDemandId: 'SAP-H1', trainingName: 'NR 20 Intermediário', titulares: ['Titular'], dataInicio: '2026-08-10', despesas: DESPESAS } },
     { demand: { id: 'DEM-P1' }, refs: { trainingId: 'T_PRE', demandId: 'DEM-P1' }, trainingId: 'T_PRE', hibrida: null,
-      input: { demandId: 'DEM-P1', clientDemandId: 'SAP-P1', trainingName: 'NR 35', titulares: ['Titular'], dataInicio: '2026-08-11' } },
+      input: { demandId: 'DEM-P1', clientDemandId: 'SAP-P1', trainingName: 'NR 35', titulares: ['Titular'], dataInicio: '2026-08-11', despesas: DESPESAS } },
   ];
   const namesH = new Map([['T_HIB', 'NR 20 Intermediário'], ['T_PRE', 'NR 35']]);
   const hibridas = new Map<string, any>([['T_HIB', { ok: true, presencial: 8, online: 32, hours: 40 }]]);

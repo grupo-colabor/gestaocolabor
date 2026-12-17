@@ -17,6 +17,7 @@ import {
   isPagoPeloInstrutor,
   parseExpenseValue,
   EXPENSE_CATEGORY_LABELS,
+  categoriaParaMover,
   type ExpenseCategoryKey,
 } from '../domain/measurementTotals';
 import { prepararItensParaSalvar } from '../domain/expenseItemSave';
@@ -32,10 +33,10 @@ import {
   Calendar, Check, AlertCircle, Building, 
   Tag, Info, BookOpen, Clock, Mail, MessageCircle, 
   FileDown, Upload, ExternalLink, User, Plus, Paperclip, DollarSign, Wallet, CheckSquare, Square, RotateCcw,
-  FileSpreadsheet, Moon, AlertTriangle
+  FileSpreadsheet, Moon, AlertTriangle, Fuel
 } from 'lucide-react';
 import MedicaoExportModal from './MedicaoExportModal';
-// Linha do item de despesa: UMA para as seis categorias. O layout dela não pode
+// Linha do item de despesa: UMA para todas as categorias. O layout dela não pode
 // depender da largura da coluna que a hospeda — ver o comentário no arquivo.
 import ExpenseItemRow from './measurement/ExpenseItemRow';
 import { ExpenseSummaryCard } from './ui/ExpenseSummaryCard';
@@ -113,6 +114,7 @@ const CategoryBlock = ({
   showReembolsavel,
   onToggleReembolsavel,
   onTogglePagoPeloInstrutor,
+  onMoverCategoria,
   donoPadraoNome
 }: {
   category: ExpenseCategory, 
@@ -149,6 +151,11 @@ const CategoryBlock = ({
    * precisar de reembolso — e isso nao muda o custo, so o pagamento.
    */
   onTogglePagoPeloInstrutor?: (id: string) => void,
+  /**
+   * Botão "Mover para …" em cada item — só Locomoção ⇄ Combustível
+   * (`categoriaParaMover`); nos demais blocos não aparece.
+   */
+  onMoverCategoria?: (id: string) => void,
   /** Nome do titular, para o aviso de item sem dono marcado como pago. */
   donoPadraoNome?: string
 }) => {
@@ -161,6 +168,7 @@ const CategoryBlock = ({
     new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(parseExpenseValue(val));
 
   const catTotal = relevantAttachments.reduce((acc, curr) => acc + parseExpenseValue(curr.value), 0);
+  const destinoMover = categoriaParaMover(category);
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
@@ -192,6 +200,8 @@ const CategoryBlock = ({
             showReembolsavel={showReembolsavel}
             onToggleReembolsavel={onToggleReembolsavel}
             onTogglePagoPeloInstrutor={onTogglePagoPeloInstrutor}
+            onMover={destinoMover ? onMoverCategoria : undefined}
+            moverRotulo={destinoMover ? `Mover para ${EXPENSE_CATEGORY_LABELS[destinoMover]}` : undefined}
             donoPadraoNome={donoPadraoNome}
           />
         ))}
@@ -1028,6 +1038,11 @@ const totals = useMemo(() => {
           _diffParts.push(`Hospedagem: ${fmt(_totalsBefore.hospedagem)} → ${fmt(_totalsAfter.hospedagem)}`);
         if (_totalsBefore && _totalsBefore.locomocao !== _totalsAfter.locomocao)
           _diffParts.push(`Locomoção: ${fmt(_totalsBefore.locomocao)} → ${fmt(_totalsAfter.locomocao)}`);
+        // Combustível já está dentro de Locomoção (acima); esta linha mostra o
+        // card sozinho — é o que registra um "Mover para Combustível", que não
+        // muda o total de Locomoção.
+        if (_totalsBefore && _totalsBefore.combustivel !== _totalsAfter.combustivel)
+          _diffParts.push(`Combustível (dentro de Locomoção): ${fmt(_totalsBefore.combustivel)} → ${fmt(_totalsAfter.combustivel)}`);
         if (_totalsBefore && _totalsBefore.cafe !== _totalsAfter.cafe)
           _diffParts.push(`Café da manhã: ${fmt(_totalsBefore.cafe)} → ${fmt(_totalsAfter.cafe)}`);
         if (_totalsBefore && _totalsBefore.almoco !== _totalsAfter.almoco)
@@ -1254,6 +1269,25 @@ const handleUploadFile = (category: ExpenseCategory, otherId?: string, instructo
     });
   };
 
+  /**
+   * "Mover para Combustível" / "Mover para Locomoção": troca SÓ a categoria do
+   * item (domínio: `categoriaParaMover`). Arquivo, valor, flags e dono ficam —
+   * relançar seria apagar a notinha do Storage e subir de novo. Persiste no
+   * Salvar, como as flags, e a auditoria registra a linha de Combustível.
+   * Nenhum total fora da Medição Vale muda: combustível conta em Locomoção.
+   */
+  const handleMoverCategoria = (id: string) => {
+    if (!selectedMeasurement) return;
+    setSelectedMeasurement({
+      ...selectedMeasurement,
+      attachments: selectedMeasurement.attachments.map(a => {
+        if (a.id !== id) return a;
+        const destino = categoriaParaMover(a.category);
+        return destino ? { ...a, category: destino } : a;
+      }),
+    });
+  };
+
   const handleUpdateAttachmentValue = (id: string, value: string) => {
     if (!selectedMeasurement) return;
     setSelectedMeasurement({
@@ -1435,9 +1469,13 @@ const handleUploadFile = (category: ExpenseCategory, otherId?: string, instructo
     new Paragraph({ spacing: { after: 200 } }),
   ];
 
-  const categories: { key: ExpenseCategory; label: string; details?: string }[] = [
+  // `soComItens`: a seção só sai quando a medição tem item na categoria —
+  // Combustível (12/2026) não acrescenta uma seção vazia ao Word de toda
+  // medição antiga.
+  const categories: { key: ExpenseCategory; label: string; details?: string; soComItens?: boolean }[] = [
     { key: 'HOSPEDAGEM', label: '🏨 HOSPEDAGEM', details: d.accommodationType === 'N/A' ? 'Sem hospedagem registrada' : `${d.hotelName} (${d.hotelCity})` },
     { key: 'LOCOMOCAO', label: '🚗 LOCOMOÇÃO', details: d.transportType === 'N/A' ? 'Sem locomoção registrada' : `${d.transportType} (${d.rentalCompany})` },
+    { key: 'COMBUSTIVEL', label: '⛽ COMBUSTÍVEL', soComItens: true },
     { key: 'CAFE', label: '☕ CAFÉ DA MANHÃ' },
     { key: 'ALMOCO', label: '🍛 ALMOÇO' },
     { key: 'JANTAR', label: '🍽️ JANTAR' },
@@ -1445,6 +1483,7 @@ const handleUploadFile = (category: ExpenseCategory, otherId?: string, instructo
 
   for (const cat of categories) {
     const attachments = m.attachments.filter(a => a.category === cat.key && !a.otherId);
+    if (cat.soComItens && attachments.length === 0) continue;
     const totalCat = attachments.reduce((acc, curr) => acc + parseExpenseValue(curr.value), 0);
 
     children.push(new Paragraph({ text: cat.label, heading: HeadingLevel.HEADING_3, spacing: { before: 200 } }));
@@ -2445,10 +2484,11 @@ Segue resumo da medição. O documento Word com comprovantes pode ser anexado.`)
                       </div>
                     </div>
 
-                    {/* As 4 categorias da pessoa. `attachments` já vem
+                    {/* As categorias da pessoa. `attachments` já vem
                         PARTICIONADO pelo domínio; `ownerId` só marca o dono dos
-                        itens novos. */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        itens novos. Primeira linha: Hospedagem, Locomoção e
+                        Combustível, da largura de Café/Almoço/Jantar. */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <CategoryBlock
                         category="HOSPEDAGEM" label="Hospedagem" icon={Home} colorClass="text-green-500"
                         attachments={secao.attachments as Attachment[]} ownerId={secao.instructorId} donoPadraoNome={secao.titular ? secao.nome : undefined}
@@ -2462,6 +2502,15 @@ Segue resumo da medição. O documento Word com comprovantes pode ser anexado.`)
                         onUploadFile={handleUploadFile} onUpdateValue={handleUpdateAttachmentValue}
                         onRemoveAttachment={handleRemoveAttachment} onAddManualValue={handleAddManualValue}
                         showReembolsavel={!_selIsInterna} onToggleReembolsavel={handleToggleReembolsavel} onTogglePagoPeloInstrutor={handleTogglePagoPeloInstrutor}
+                        onMoverCategoria={handleMoverCategoria}
+                      />
+                      <CategoryBlock
+                        category="COMBUSTIVEL" label="Combustível" icon={Fuel} colorClass="text-orange-500"
+                        attachments={secao.attachments as Attachment[]} ownerId={secao.instructorId} donoPadraoNome={secao.titular ? secao.nome : undefined}
+                        onUploadFile={handleUploadFile} onUpdateValue={handleUpdateAttachmentValue}
+                        onRemoveAttachment={handleRemoveAttachment} onAddManualValue={handleAddManualValue}
+                        showReembolsavel={!_selIsInterna} onToggleReembolsavel={handleToggleReembolsavel} onTogglePagoPeloInstrutor={handleTogglePagoPeloInstrutor}
+                        onMoverCategoria={handleMoverCategoria}
                       />
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2602,20 +2651,31 @@ Segue resumo da medição. O documento Word com comprovantes pode ser anexado.`)
               </div>
             </div>
    
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <CategoryBlock 
+              {/* Primeira linha: Hospedagem, Locomoção e Combustível (12/2026),
+                  da largura de Café/Almoço/Jantar. */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <CategoryBlock
                   category="HOSPEDAGEM" label="Hospedagem" icon={Home} colorClass="text-green-500" 
                   attachments={selectedMeasurement.attachments}
                   onUploadFile={handleUploadFile} onUpdateValue={handleUpdateAttachmentValue}
                   onRemoveAttachment={handleRemoveAttachment} onAddManualValue={handleAddManualValue}
                   showReembolsavel={!_selIsInterna} onToggleReembolsavel={handleToggleReembolsavel} onTogglePagoPeloInstrutor={handleTogglePagoPeloInstrutor}
                 />
-                <CategoryBlock 
-                  category="LOCOMOCAO" label="Locomoção" icon={Truck} colorClass="text-amber-500" 
+                <CategoryBlock
+                  category="LOCOMOCAO" label="Locomoção" icon={Truck} colorClass="text-amber-500"
                   attachments={selectedMeasurement.attachments}
                   onUploadFile={handleUploadFile} onUpdateValue={handleUpdateAttachmentValue}
                   onRemoveAttachment={handleRemoveAttachment} onAddManualValue={handleAddManualValue}
                   showReembolsavel={!_selIsInterna} onToggleReembolsavel={handleToggleReembolsavel} onTogglePagoPeloInstrutor={handleTogglePagoPeloInstrutor}
+                  onMoverCategoria={handleMoverCategoria}
+                />
+                <CategoryBlock
+                  category="COMBUSTIVEL" label="Combustível" icon={Fuel} colorClass="text-orange-500"
+                  attachments={selectedMeasurement.attachments}
+                  onUploadFile={handleUploadFile} onUpdateValue={handleUpdateAttachmentValue}
+                  onRemoveAttachment={handleRemoveAttachment} onAddManualValue={handleAddManualValue}
+                  showReembolsavel={!_selIsInterna} onToggleReembolsavel={handleToggleReembolsavel} onTogglePagoPeloInstrutor={handleTogglePagoPeloInstrutor}
+                  onMoverCategoria={handleMoverCategoria}
                 />
               </div>
 

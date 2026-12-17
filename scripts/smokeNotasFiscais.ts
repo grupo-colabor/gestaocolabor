@@ -258,6 +258,13 @@ console.log('\n[4] O que conta como nota');
   eq('arquivo com valor zero resolve', faltam(com([arquivo('HOSPEDAGEM', { value: 0 })]), 'hospedagem'), null);
   eq('item com otherId não conta', faltam(com([arquivo('HOSPEDAGEM', { otherId: 'OUT-1' })]), 'hospedagem'), ['A']);
   eq('arquivo de CAFE não resolve hospedagem', faltam(com([arquivo('CAFE')]), 'hospedagem'), ['A']);
+  // Combustível (12/2026): o cupom do posto não é a nota do táxi/aplicativo.
+  eq('arquivo de COMBUSTIVEL não resolve locomoção', faltam(com([arquivo('COMBUSTIVEL')]), 'locomocao'), ['A']);
+  eq('…nem hospedagem', faltam(com([arquivo('COMBUSTIVEL')]), 'hospedagem'), ['A']);
+  eq('arquivo de COMBUSTIVEL não cria pendência de locomoção (sem bloco de locomoção)',
+    faltam(rodar({ demandas: so(dem()), blocos: [hotel()], medicoes: [med([arquivo('COMBUSTIVEL'), arquivo('HOSPEDAGEM')])] }), 'locomocao'), null);
+  eq('…e com as duas notinhas, a de locomoção resolve sozinha',
+    faltam(com([arquivo('COMBUSTIVEL'), arquivo('LOCOMOCAO')]), 'locomocao'), null);
   eq('arquivo "não reembolsável" resolve', faltam(com([arquivo('HOSPEDAGEM', { reembolsavel: false })]), 'hospedagem'), null);
   eq('arquivo "pago pelo instrutor" resolve', faltam(com([arquivo('HOSPEDAGEM', { pagoPeloInstrutor: true })]), 'hospedagem'), null);
 

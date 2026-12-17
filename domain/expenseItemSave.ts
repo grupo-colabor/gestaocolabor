@@ -24,11 +24,11 @@ import { mensagemValorInvalido, parseMoneyBR, type MotivoValorInvalido } from '.
 import { textoDeEdicao } from './expenseValueIssues';
 
 /** As categorias que o painel mostra SEM linha de "Outras despesas". */
-const CATEGORIAS_DO_PAINEL = new Set(['HOSPEDAGEM', 'LOCOMOCAO', 'CAFE', 'ALMOCO', 'JANTAR']);
+const CATEGORIAS_DO_PAINEL = new Set(['HOSPEDAGEM', 'LOCOMOCAO', 'COMBUSTIVEL', 'CAFE', 'ALMOCO', 'JANTAR']);
 
 /**
  * O item aparece em algum campo do Painel de Medição? É o mesmo recorte do
- * `CategoryBlock`: as cinco categorias SEM `otherId`, e OUTROS com
+ * `CategoryBlock`: as seis categorias SEM `otherId`, e OUTROS com
  * `otherId` de uma linha de `other_expenses` que existe. Fora disso — o
  * órfão de Outros, categoria desconhecida, categoria comum com `otherId` —
  * não há campo na tela para corrigir nem lixeira para apagar.

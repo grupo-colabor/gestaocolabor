@@ -11,7 +11,11 @@ export type MeasurementStatus =
   | 'PRONTA_FATURAMENTO'
   | 'FATURADA';
 
-export type ExpenseCategory = 'HOSPEDAGEM' | 'LOCOMOCAO' | 'CAFE' | 'ALMOCO' | 'JANTAR' | 'OUTROS';
+/**
+ * COMBUSTIVEL (12/2026): card próprio no painel; fora da Medição Vale conta
+ * como Locomoção (ver CATEGORIAS_LOCOMOCAO em domain/measurementTotals.ts).
+ */
+export type ExpenseCategory = 'HOSPEDAGEM' | 'LOCOMOCAO' | 'COMBUSTIVEL' | 'CAFE' | 'ALMOCO' | 'JANTAR' | 'OUTROS';
 
 export type TrainingCategory =
   | 'Segurança do Trabalho'

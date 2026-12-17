@@ -269,6 +269,10 @@ function donosDasNotas(
     itensDe.set(absorvente, (r.blocos[0]?.attachments ?? []) as Item[]);
   }
 
+  // Categoria por IGUALDADE, de propósito: a notinha do card Combustível
+  // (12/2026) não resolve "Notas fiscais: Locomoção" — a exigência é a nota do
+  // táxi/aplicativo do bloco de logística, não o cupom do posto — e também não
+  // cria pendência (só bloco de logística cria). Preso em smoke:notas-fiscais [4].
   const temNota = (instructorId: string, categoria: CategoriaNotaFiscal): boolean =>
     (itensDe.get(instructorId) ?? []).some(
       a => !!a && norm(a.category) === categoria && !a.otherId && temArquivo(a)

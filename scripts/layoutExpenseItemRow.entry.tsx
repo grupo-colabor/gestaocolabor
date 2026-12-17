@@ -2,11 +2,13 @@
  * ENTRADA DO SMOKE DE LAYOUT — smoke:layout-despesa
  *
  * Monta a linha de item de despesa (ExpenseItemRow, o componente de verdade)
- * dentro de cartões com as TRÊS larguras que o painel de Medição produz:
- * estreito (Outras Despesas, w-80 ≈ 256px), médio (Café/Almoço/Jantar em
- * md:grid-cols-3 ≈ 267px) e largo (Hospedagem/Locomoção em lg:grid-cols-2
- * ≈ 432px). O runner (smokeLayoutDespesa.ts) abre este bundle num Chromium
- * headless e mede: nenhum botão pode sair do cartão nem ter texto cortado.
+ * dentro de cartões com as larguras que o painel de Medição produz:
+ * estreito (Outras Despesas, w-80 ≈ 256px) e médio (md:grid-cols-3 ≈ 267px:
+ * Café/Almoço/Jantar e, desde 12/2026, Hospedagem/Locomoção/Combustível).
+ * O largo (≈ 432px, Hospedagem/Locomoção em lg:grid-cols-2 até 12/2026) fica
+ * como referência de tela larga. O runner (smokeLayoutDespesa.ts) abre este
+ * bundle num Chromium headless e mede: nenhum botão pode sair do cartão nem
+ * ter texto cortado — inclusive o "Mover para …" (linhas 7 e 8).
  *
  * Não roda no app; é só fixture de layout.
  */
@@ -30,8 +32,8 @@ const noop = () => {};
 
 const LARGURAS: { id: string; px: number; rotulo: string }[] = [
   { id: 'estreito', px: 256, rotulo: 'Outras Despesas (w-80)' },
-  { id: 'medio', px: 267, rotulo: 'Café/Almoço/Jantar (md:grid-cols-3)' },
-  { id: 'largo', px: 432, rotulo: 'Hospedagem/Locomoção (lg:grid-cols-2)' },
+  { id: 'medio', px: 267, rotulo: 'Hospedagem/Locomoção/Combustível e Café/Almoço/Jantar (md:grid-cols-3)' },
+  { id: 'largo', px: 432, rotulo: 'Cartão largo (referência; lg:grid-cols-2 até 12/2026)' },
 ];
 
 function App() {
@@ -95,6 +97,27 @@ function App() {
               showReembolsavel
               onToggleReembolsavel={noop}
               onTogglePagoPeloInstrutor={noop}
+            />
+            {/* 7: Combustível com as duas flags ativas + "Mover para Locomoção" (o pior caso: três botões) */}
+            <ExpenseItemRow
+              attachment={item(`${l.id}-7`, { category: 'COMBUSTIVEL', name: 'cupom-posto-ipiranga-rodovia-br381-2026-08-13.jpg', url: 'https://example.invalid/c.jpg', type: 'image/jpeg', reembolsavel: false, pagoPeloInstrutor: true })}
+              onUpdateValue={noop}
+              onRemove={noop}
+              showReembolsavel
+              onToggleReembolsavel={noop}
+              onTogglePagoPeloInstrutor={noop}
+              onMover={noop}
+              moverRotulo="Mover para Locomoção"
+            />
+            {/* 8: Locomoção de interna (sem "Não reembolsa") + "Mover para Combustível" */}
+            <ExpenseItemRow
+              attachment={item(`${l.id}-8`, { category: 'LOCOMOCAO' })}
+              onUpdateValue={noop}
+              onRemove={noop}
+              showReembolsavel={false}
+              onTogglePagoPeloInstrutor={noop}
+              onMover={noop}
+              moverRotulo="Mover para Combustível"
             />
           </div>
         </div>

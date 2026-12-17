@@ -21,8 +21,11 @@ import { demandIntersectsRange } from '../domain/demandDays';
 import {
   aggregateMeasurements,
   aggregatePanelExpenseBreakdown,
+  CATEGORIAS_LOCOMOCAO,
+  medicoesComCategoriaDashboard,
   parseExpenseValue,
   PANEL_EXPENSE_LABELS,
+  somaPorCategoriaDashboard,
   type PanelExpenseBucket,
 } from '../domain/measurementTotals';
 import { notaItensSemValor, summarizeMeasurementsValueIssues } from '../domain/expenseValueIssues';
@@ -2362,23 +2365,12 @@ const pendingLogisticsDemands = useMemo(() => {
       const n = parseExpenseValue(v);
       return Number(n) || 0;
     };
-    const normCat = (c: any) => String(c ?? '').toUpperCase().trim();
 
-    const sumByCategory = (ms: typeof filteredMeasurements, cats: string | string[]): number => {
-      const catList = (Array.isArray(cats) ? cats : [cats]).map(c => c.toUpperCase());
-      return ms.reduce((acc, m) =>
-        acc + m.attachments
-          .filter((a: any) => catList.includes(normCat(a.category)))
-          .reduce((s: number, a: any) => s + toVal(a.value), 0),
-      0);
-    };
-
-    const countMsWithCategory = (ms: typeof filteredMeasurements, cats: string | string[]): number => {
-      const catList = (Array.isArray(cats) ? cats : [cats]).map(c => c.toUpperCase());
-      return ms.filter(m =>
-        m.attachments.some((a: any) => catList.includes(normCat(a.category)) && toVal(a.value) > 0)
-      ).length;
-    };
+    // As somas por categoria moram no domínio (measurementTotals.ts), com a
+    // regra de sempre; Locomoção inclui Combustível (CATEGORIAS_LOCOMOCAO).
+    // Preso em smoke:combustivel.
+    const sumByCategory = somaPorCategoriaDashboard;
+    const countMsWithCategory = medicoesComCategoriaDashboard;
 
     // --- Despesas Nao Reembolsaveis ---
     // O cliente reembolsa a medicao, mas nao todo item (Uber ate a locadora,
@@ -2397,7 +2389,7 @@ const pendingLogisticsDemands = useMemo(() => {
 
     // Totais por categoria (com normalização)
     const hospTotal  = sumByCategory(filteredMeasurements, 'HOSPEDAGEM');
-    const locoTotal  = sumByCategory(filteredMeasurements, 'LOCOMOCAO');
+    const locoTotal  = sumByCategory(filteredMeasurements, CATEGORIAS_LOCOMOCAO);
     const cafeTotal  = sumByCategory(filteredMeasurements, 'CAFE');
     const almoTotal  = sumByCategory(filteredMeasurements, 'ALMOCO');
     const jantTotal  = sumByCategory(filteredMeasurements, 'JANTAR');
@@ -2417,7 +2409,7 @@ const pendingLogisticsDemands = useMemo(() => {
     // Breakdown com médias por categoria agrupada
     const catBreakdown = [
       { label: 'Hospedagem',  total: hospTotal,   count: countMsWithCategory(filteredMeasurements, 'HOSPEDAGEM'),              color: 'bg-blue-500'    },
-      { label: 'Locomoção',   total: locoTotal,   count: countMsWithCategory(filteredMeasurements, 'LOCOMOCAO'),               color: 'bg-amber-500'   },
+      { label: 'Locomoção',   total: locoTotal,   count: countMsWithCategory(filteredMeasurements, CATEGORIAS_LOCOMOCAO),      color: 'bg-amber-500'   },
       { label: 'Alimentação', total: alimentTotal, count: countMsWithCategory(filteredMeasurements, ['CAFE','ALMOCO','JANTAR']), color: 'bg-emerald-500' },
       { label: 'Café da Manhã', total: cafeTotal,  count: countMsWithCategory(filteredMeasurements, 'CAFE'),                   color: 'bg-teal-400'    },
       { label: 'Almoço',      total: almoTotal,   count: countMsWithCategory(filteredMeasurements, 'ALMOCO'),                  color: 'bg-green-400'   },
@@ -2478,15 +2470,10 @@ const pendingLogisticsDemands = useMemo(() => {
       ).length;
     })() : undefined;
     const expenseData2: { name: string; value: number }[] = compareMode ? (() => {
-      const toVal2 = (v: any): number => { const n = parseExpenseValue(v); return Number(n) || 0; };
-      const normCat2 = (c: any) => String(c ?? '').toUpperCase().trim();
-      const sumCat2 = (cats: string | string[]) => {
-        const catList = (Array.isArray(cats) ? cats : [cats]).map(c => c.toUpperCase());
-        return filteredMeasurements2.reduce((acc, m) => acc + m.attachments.filter((a: any) => catList.includes(normCat2(a.category))).reduce((s: number, a: any) => s + toVal2(a.value), 0), 0);
-      };
+      const sumCat2 = (cats: string | readonly string[]) => somaPorCategoriaDashboard(filteredMeasurements2, cats);
       return [
         { name: 'Hospedagem', value: sumCat2('HOSPEDAGEM') },
-        { name: 'Locomoção', value: sumCat2('LOCOMOCAO') },
+        { name: 'Locomoção', value: sumCat2(CATEGORIAS_LOCOMOCAO) },
         { name: 'Café da Manhã', value: sumCat2('CAFE') },
         { name: 'Almoço', value: sumCat2('ALMOCO') },
         { name: 'Jantar', value: sumCat2('JANTAR') },
@@ -2497,8 +2484,8 @@ const pendingLogisticsDemands = useMemo(() => {
     // Para 3+ períodos: barras agrupadas por categoria de despesa
     const expenseBarData = extraPeriods.length >= 2
       ? [
-          { name: 'Hospedagem', cats: 'HOSPEDAGEM' },
-          { name: 'Locomoção',  cats: 'LOCOMOCAO'  },
+          { name: 'Hospedagem', cats: 'HOSPEDAGEM' as string | readonly string[] },
+          { name: 'Locomoção',  cats: CATEGORIAS_LOCOMOCAO },
           { name: 'Café da Manhã', cats: 'CAFE'     },
           { name: 'Almoço',     cats: 'ALMOCO'      },
           { name: 'Jantar',     cats: 'JANTAR'       },
@@ -3081,12 +3068,8 @@ const pendingLogisticsDemands = useMemo(() => {
       const n = parseExpenseValue(v);
       return Number(n) || 0;
     };
-    const normCat = (c: any) => String(c ?? '').toUpperCase().trim();
-    const sumByCat = (ms: typeof filteredMeasurements, cats: string | string[]) => {
-      const cl = (Array.isArray(cats) ? cats : [cats]).map(c => c.toUpperCase());
-      return ms.reduce((acc, m) =>
-        acc + m.attachments.filter((a: any) => cl.includes(normCat(a.category))).reduce((s: number, a: any) => s + toVal(a.value), 0), 0);
-    };
+    // A mesma soma da aba CUSTOS da tela (domínio); Locomoção inclui Combustível.
+    const sumByCat = somaPorCategoriaDashboard;
 
     // Estilos e a seção "título + cabeçalho + linhas" moram em
     // services/exports/dashboardXlsx.ts (o smoke gera o mesmo arquivo em Node).
@@ -3274,7 +3257,7 @@ const pendingLogisticsDemands = useMemo(() => {
     const buildCustos = (ws: any) => {
       ws.columns = [{ width: 28 }, { width: 20 }, { width: 20 }, { width: 20 }];
       const hospTotal = sumByCat(filteredMeasurements, 'HOSPEDAGEM');
-      const locoTotal = sumByCat(filteredMeasurements, 'LOCOMOCAO');
+      const locoTotal = sumByCat(filteredMeasurements, CATEGORIAS_LOCOMOCAO);
       const cafeTotal = sumByCat(filteredMeasurements, 'CAFE');
       const almoTotal = sumByCat(filteredMeasurements, 'ALMOCO');
       const jantTotal = sumByCat(filteredMeasurements, 'JANTAR');

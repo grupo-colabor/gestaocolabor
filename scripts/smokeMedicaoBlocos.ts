@@ -1658,7 +1658,8 @@ console.log('\n[14] Painel: "Pago pelo instrutor" ao lado de "Não reembolsa"');
   const p = ler('components/Measurement.tsx');
   check('a regra do botão antigo não mudou (toggle de reembolsavel === false)', p.includes('a.id === id ? { ...a, reembolsavel: a.reembolsavel === false } : a'));
   check('o toggle novo inverte pelo helper (nunca grava a string "true")', p.includes('{ ...a, pagoPeloInstrutor: !isPagoPeloInstrutor(a) }'));
-  eq('o handler chega a todos os CategoryBlock (11: 5 por pessoa + 5 v1 + Outros)', (p.match(/onTogglePagoPeloInstrutor=\{handleTogglePagoPeloInstrutor\}/g) ?? []).length, 11);
+  // 13 desde 12/2026: o card Combustível entrou nas duas versões do painel.
+  eq('o handler chega a todos os CategoryBlock (13: 6 por pessoa + 6 v1 + Outros)', (p.match(/onTogglePagoPeloInstrutor=\{handleTogglePagoPeloInstrutor\}/g) ?? []).length, 13);
   check('a flag nova NÃO é escondida em interna', !/onTogglePagoPeloInstrutor=\{!_selIsInterna/.test(p));
   check('seção da pessoa mostra "a reembolsar ao instrutor" pelo mesmo laço do painel',
     p.includes("reembolso: blockExpenseBreakdown(paraNormalizar as any, b, { itemFilter: isPagoPeloInstrutor }).total") &&
@@ -1683,7 +1684,7 @@ console.log('\n[14] Painel: "Pago pelo instrutor" ao lado de "Não reembolsa"');
     p.includes("x.rateioLegenda ? ' (rateio por dias)' : ''"));
   check('totais do topo, seções e Word passam titularesNaMedicao (salvaguarda de N cargas)',
     (p.match(/titularesNaMedicao/g) ?? []).length >= 4);
-  check('o titular das seções recebe donoPadraoNome (aviso de item sem dono)', (p.match(/donoPadraoNome=\{secao\.titular \? secao\.nome : undefined\}/g) ?? []).length === 5);
+  check('o titular das seções recebe donoPadraoNome (aviso de item sem dono) — nas 6 categorias por pessoa', (p.match(/donoPadraoNome=\{secao\.titular \? secao\.nome : undefined\}/g) ?? []).length === 6);
 }
 
 /* ────────────────────────────────────────────────────────────────────────────

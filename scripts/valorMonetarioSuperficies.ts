@@ -130,9 +130,13 @@ function colunasNumericas(table: { columns: { key: string; kind: string }[]; row
   });
 }
 
-/** A foto: só números, chave por superfície. */
-export function capturarSuperficies() {
-  const src: any = fixtureNumerica();
+/**
+ * A foto: só números, chave por superfície. `srcIn` ausente = a fixture
+ * numérica (smoke:valor-monetario); o smoke:combustivel passa a mesma fixture
+ * com itens movidos de Locomoção para Combustível e exige a mesma foto.
+ */
+export function capturarSuperficies(srcIn?: any) {
+  const src: any = srcIn ?? fixtureNumerica();
   const ms = src.measurements;
   const foto: Record<string, unknown> = {};
 

@@ -128,7 +128,7 @@ export interface DespesaRow extends FilterableRow {
 
 /* ─────────────────────────── construção ─────────────────────────── */
 
-const ORDEM_CATEGORIA: Record<string, number> = { HOSPEDAGEM: 0, LOCOMOCAO: 1, CAFE: 2, ALMOCO: 3, JANTAR: 4, OUTROS: 5 };
+const ORDEM_CATEGORIA: Record<string, number> = { HOSPEDAGEM: 0, LOCOMOCAO: 1, COMBUSTIVEL: 2, CAFE: 3, ALMOCO: 4, JANTAR: 5, OUTROS: 6 };
 
 export function buildDespesasRows(src: DespesasSource): DespesaRow[] {
   const now = src.now ?? new Date();
@@ -228,9 +228,9 @@ const col = (
 
 const bucketLabel = (b: PanelExpenseBucket) => PANEL_EXPENSE_LABELS.find(x => x.key === b)?.label ?? b;
 
-/** Opções do filtro de categoria — as seis do painel, na ordem do card. */
+/** Opções do filtro de categoria — as sete do painel, na ordem do card. */
 export const CATEGORIA_DESPESA_OPTIONS: { value: ExpenseCategoryKey; label: string }[] = (
-  ['HOSPEDAGEM', 'LOCOMOCAO', 'CAFE', 'ALMOCO', 'JANTAR', 'OUTROS'] as ExpenseCategoryKey[]
+  ['HOSPEDAGEM', 'LOCOMOCAO', 'COMBUSTIVEL', 'CAFE', 'ALMOCO', 'JANTAR', 'OUTROS'] as ExpenseCategoryKey[]
 ).map(value => ({ value, label: EXPENSE_CATEGORY_LABELS[value] }));
 
 export const DESPESAS_COLUMNS: ColumnDef<DespesaRow>[] = [
@@ -252,8 +252,8 @@ export const DESPESAS_COLUMNS: ColumnDef<DespesaRow>[] = [
   col('papel', 'Papel', 'text', true, r => PAPEL_LABELS[r.papel] ?? r.papel, { width: 14 }),
   col('donoOrigem', 'Dono — origem', 'text', false, r => r.donoOrigem, { width: 26 }),
 
-  col('categoria', 'Categoria', 'text', true, r => r.categoriaLabel, { width: 16, help: 'As seis do painel: Hospedagem, Locomoção, Café da manhã, Almoço, Jantar, Outras despesas.' }),
-  col('bucket', 'Bucket (painel)', 'text', false, r => bucketLabel(r.bucket), { width: 14, help: 'Os quatro do card: Café/Almoço/Jantar viram Alimentação.' }),
+  col('categoria', 'Categoria', 'text', true, r => r.categoriaLabel, { width: 16, help: 'As sete do painel: Hospedagem, Locomoção, Combustível, Café da manhã, Almoço, Jantar, Outras despesas.' }),
+  col('bucket', 'Bucket (painel)', 'text', false, r => bucketLabel(r.bucket), { width: 14, help: 'Os quatro do card: Café/Almoço/Jantar viram Alimentação; Combustível conta em Locomoção.' }),
   col('descricao', 'Descrição', 'text', true, r => r.descricao, { width: 36, help: 'Outras despesas: a descrição da linha; demais: o nome do item (arquivo ou valor avulso).' }),
   col('arquivo', 'Arquivo', 'text', false, r => r.arquivo, { width: 30 }),
   col('valor', 'Valor (R$)', 'currency', true, r => r.valor, { width: 12 }),

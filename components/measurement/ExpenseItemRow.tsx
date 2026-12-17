@@ -9,7 +9,7 @@ import { expenseValueStatus, textoDeEdicao } from '../../domain/expenseValueIssu
 import { supabase } from '../../lib/supabase';
 
 /**
- * LINHA DE ITEM DE DESPESA — uma só, para as seis categorias
+ * LINHA DE ITEM DE DESPESA — uma só, para todas as categorias
  *
  * Extraída de dentro do `CategoryBlock` (Measurement.tsx). O `CategoryBlock` já
  * era compartilhado pelas seis seções, mas a linha vivia solta lá dentro, sem
@@ -57,6 +57,14 @@ export interface ExpenseItemRowProps {
   /** Flag do Excel de pagamento. Sempre visível quando o handler existe. */
   onTogglePagoPeloInstrutor?: (id: string) => void;
   /**
+   * Botão "Mover para …" (Locomoção ⇄ Combustível): troca só a categoria do
+   * item. Ausente = sem botão (as demais categorias). Fica no bloco das flags,
+   * com o mesmo contrato de layout (quebra de linha, nunca corta).
+   */
+  onMover?: (id: string) => void;
+  /** Rótulo do botão de mover, ex.: "Mover para Combustível". */
+  moverRotulo?: string;
+  /**
    * Nome de quem recebe o reembolso de um item SEM dono lançado nesta seção
    * (o titular). Quando informado e o item sem `instructorId` está marcado
    * como pago pelo instrutor, a linha avisa para quem o reembolso vai.
@@ -71,6 +79,8 @@ const ExpenseItemRow: React.FC<ExpenseItemRowProps> = ({
   showReembolsavel,
   onToggleReembolsavel,
   onTogglePagoPeloInstrutor,
+  onMover,
+  moverRotulo,
   donoPadraoNome,
 }) => {
   // Resolução em tempo de leitura: se o item tem `bucket` + `path` mas perdeu a
@@ -170,7 +180,7 @@ const ExpenseItemRow: React.FC<ExpenseItemRowProps> = ({
           `max-w-full` + `min-w-0` garantem que o bloco nunca ultrapasse o
           cartão — o texto de cada botão não é cortado (`whitespace-nowrap`),
           é o botão inteiro que muda de linha. */}
-      {(showReembolsavel || onTogglePagoPeloInstrutor) && (
+      {(showReembolsavel || onTogglePagoPeloInstrutor || (onMover && moverRotulo)) && (
         <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           {showReembolsavel && (
             <button
@@ -198,6 +208,17 @@ const ExpenseItemRow: React.FC<ExpenseItemRowProps> = ({
               }`}
             >
               Pago pelo instrutor
+            </button>
+          )}
+          {onMover && moverRotulo && (
+            <button
+              type="button"
+              data-mover
+              onClick={() => onMover(a.id)}
+              title="Troca só a categoria do item: arquivo, valor, marcações e pessoa ficam. Vale ao Salvar."
+              className={`${flagBase} ${flagInativa} hover:text-slate-600 hover:border-slate-300`}
+            >
+              {moverRotulo}
             </button>
           )}
         </div>

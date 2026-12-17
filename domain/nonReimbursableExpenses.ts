@@ -124,8 +124,13 @@ export const PAPEL_LABELS: Record<MeasurementRole, string> = {
   ACOMPANHANTE: 'Acompanhante',
 };
 
-/** Subcategoria só existe dentro de Alimentação; as demais ficam em branco. */
+/**
+ * Subcategoria dentro do bucket: Café/Almoço/Jantar em Alimentação e, desde
+ * 12/2026, Combustível em Locomoção ("Locomoção · Combustível"). As demais
+ * ficam em branco. Só o rótulo: o valor continua no bucket.
+ */
 const SUBCATEGORIA: Partial<Record<ExpenseCategoryKey, string>> = {
+  COMBUSTIVEL: EXPENSE_CATEGORY_LABELS.COMBUSTIVEL,
   CAFE: EXPENSE_CATEGORY_LABELS.CAFE,
   ALMOCO: EXPENSE_CATEGORY_LABELS.ALMOCO,
   JANTAR: EXPENSE_CATEGORY_LABELS.JANTAR,
@@ -156,9 +161,9 @@ export interface NonReimbursableItem {
   /** O bucket do card (4) — é o que soma na coluna da demanda. */
   bucket: PanelExpenseBucket;
   bucketLabel: string;
-  /** Café da manhã / Almoço / Jantar dentro de Alimentação; '' nas demais. */
+  /** Café da manhã / Almoço / Jantar dentro de Alimentação, Combustível dentro de Locomoção; '' nas demais. */
   subcategoria: string;
-  /** "Alimentação · Almoço" ou só "Hospedagem". */
+  /** "Alimentação · Almoço", "Locomoção · Combustível" ou só "Hospedagem". */
   categoriaLabel: string;
   /** Outros: descrição da linha; demais: nome do item (arquivo ou valor avulso). */
   descricao: string;

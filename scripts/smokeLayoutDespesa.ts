@@ -148,6 +148,18 @@ fs.writeFileSync(html, `<!doctype html><html lang="pt-BR"><head><meta charset="u
       !!l5 && l5.valorExibido === '1,234' && JSON.stringify(l5.selos) === '["Valor suspeito"]' && l5.erro === 'Mais de 2 casas decimais — use 1.234,56' && l5.bordaVermelha === true, JSON.stringify(l5));
     check(`${card}: texto "1.234" em edição → borda vermelha e "use 1.234,00", sem selo`,
       !!l6 && l6.valorExibido === '1.234' && l6.selos.length === 0 && l6.erro === 'Valor ambíguo — para milhar, use 1.234,00' && l6.bordaVermelha === true, JSON.stringify(l6));
+
+    // "Mover para …" (Locomoção ⇄ Combustível, 12/2026): mora no bloco das
+    // flags — dentro do cartão e sem corte já foram conferidos acima, botão a
+    // botão; aqui, que ele existe e não ocupa a linha do valor no cartão estreito.
+    for (const [n, rotulo] of [[7, 'Mover para Locomoção'], [8, 'Mover para Combustível']] as const) {
+      const l = daLinha(card, n);
+      const mover = l?.botoes.find((b: any) => b.texto === rotulo);
+      check(`${card}: linha ${n} tem o botão "${rotulo}"`, !!mover, JSON.stringify(l?.botoes.map((b: any) => b.texto)));
+      if (mover && (card === 'estreito' || card === 'medio')) {
+        check(`${card}: linha ${n} — "${rotulo}" desce com as flags (fora da linha do valor)`, mover.mesmaLinhaDoValor === false);
+      }
+    }
   }
 
   await page.screenshot({ path: path.join(cache, 'layout-despesa.png'), fullPage: true });

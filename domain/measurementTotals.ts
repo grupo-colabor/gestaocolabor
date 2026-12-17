@@ -58,7 +58,30 @@
 // smokes continuam rodando este arquivo sem React nem cliente de banco.
 import { lerCampoNumerico, parseMoneyBR } from './moneyBR';
 
-export type ExpenseCategoryKey = 'HOSPEDAGEM' | 'LOCOMOCAO' | 'CAFE' | 'ALMOCO' | 'JANTAR' | 'OUTROS';
+export type ExpenseCategoryKey = 'HOSPEDAGEM' | 'LOCOMOCAO' | 'COMBUSTIVEL' | 'CAFE' | 'ALMOCO' | 'JANTAR' | 'OUTROS';
+
+/**
+ * COMBUSTÍVEL (12/2026) — card próprio no painel, ao lado de Locomoção.
+ *
+ * Só a Medição Vale (coluna "combustível") e os modelos por empresa que
+ * pedirem o campo separam combustível de locomoção. Em TODO o resto —
+ * buckets do painel, `computeMeasurementTotals().locomocao`, Dashboard,
+ * Excel de pagamento, dataset Medições — combustível CONTA COMO LOCOMOÇÃO:
+ * mover uma notinha de um card para o outro não muda total nenhum.
+ *
+ * As categorias que somam como Locomoção, nesta ordem. Quem soma "Locomoção"
+ * por categoria lê esta lista, nunca a string 'LOCOMOCAO' sozinha.
+ */
+export const CATEGORIAS_LOCOMOCAO: readonly ExpenseCategoryKey[] = ['LOCOMOCAO', 'COMBUSTIVEL'];
+
+/**
+ * O destino do botão "Mover para …" do painel: só entre Locomoção e
+ * Combustível, nos dois sentidos (lançamento antigo de combustível feito em
+ * Locomoção, ou o contrário). As demais categorias não têm botão (null).
+ * Mover troca só a categoria: arquivo, valor, marcações e dono ficam.
+ */
+export const categoriaParaMover = (categoria: string | null | undefined): ExpenseCategoryKey | null =>
+  categoria === 'LOCOMOCAO' ? 'COMBUSTIVEL' : categoria === 'COMBUSTIVEL' ? 'LOCOMOCAO' : null;
 
 /** Só o que a conta lê de um item de despesa. */
 export interface TotalizableAttachment {
@@ -164,7 +187,13 @@ export function parseExpenseValue(v: number | string | null | undefined): number
 
 export interface MeasurementTotals {
   hospedagem: number;
+  /** Locomoção COM combustível (`CATEGORIAS_LOCOMOCAO`) — o que o painel sempre chamou de Locomoção. */
   locomocao: number;
+  /**
+   * Só os itens do card Combustível — JÁ INCLUÍDOS em `locomocao`.
+   * Informativo (auditoria do Salvar); não somar de novo.
+   */
+  combustivel: number;
   cafe: number;
   almoco: number;
   jantar: number;
@@ -194,7 +223,7 @@ export interface MeasurementTotals {
   naoReembolsavelPorCategoria: Record<ExpenseCategoryKey, number>;
 }
 
-const CATEGORIAS: ExpenseCategoryKey[] = ['HOSPEDAGEM', 'LOCOMOCAO', 'CAFE', 'ALMOCO', 'JANTAR', 'OUTROS'];
+const CATEGORIAS: ExpenseCategoryKey[] = ['HOSPEDAGEM', 'LOCOMOCAO', 'COMBUSTIVEL', 'CAFE', 'ALMOCO', 'JANTAR', 'OUTROS'];
 
 const zeroPorCategoria = (): Record<ExpenseCategoryKey, number> =>
   CATEGORIAS.reduce((acc, c) => { acc[c] = 0; return acc; }, {} as Record<ExpenseCategoryKey, number>);
@@ -212,13 +241,19 @@ export function computeMeasurementTotals(
   const attachments = m?.attachments ?? [];
   const outrosIds = new Set((m?.otherExpenses ?? []).map(o => o.id));
 
-  const sum = (cat: ExpenseCategoryKey, oid?: string) =>
-    attachments
-      .filter(a => a?.category === cat && (oid ? a.otherId === oid : !a?.otherId))
+  // Aceita uma lista de categorias: Locomoção soma LOCOMOCAO e COMBUSTIVEL num
+  // percurso só, na ordem dos itens — a mesma soma, bit a bit, de quando todos
+  // estavam em LOCOMOCAO (dois `sum` somados poderiam diferir no último bit).
+  const sum = (cats: ExpenseCategoryKey | readonly ExpenseCategoryKey[], oid?: string) => {
+    const lista: readonly string[] = typeof cats === 'string' ? [cats] : cats;
+    return attachments
+      .filter(a => lista.includes(a?.category as string) && (oid ? a.otherId === oid : !a?.otherId))
       .reduce((acc, a) => acc + parseExpenseValue(a?.value), 0);
+  };
 
   const hospedagem = sum('HOSPEDAGEM');
-  const locomocao = sum('LOCOMOCAO');
+  const locomocao = sum(CATEGORIAS_LOCOMOCAO);
+  const combustivel = sum('COMBUSTIVEL');
   const cafe = sum('CAFE');
   const almoco = sum('ALMOCO');
   const jantar = sum('JANTAR');
@@ -258,7 +293,8 @@ export function computeMeasurementTotals(
     );
   })();
 
-  // Recorte do não reembolsável. Percorre os MESMOS itens que entraram acima:
+  // Recorte do não reembolsável, por categoria EXATA (COMBUSTIVEL tem a sua
+  // chave; Σ das chaves = `naoReembolsavel`). Percorre os MESMOS itens que entraram acima:
   // um anexo de OUTROS órfão não conta aqui também, senão o recorte poderia
   // ficar maior que o total.
   const naoReembolsavelPorCategoria = zeroPorCategoria();
@@ -279,7 +315,7 @@ export function computeMeasurementTotals(
   }
 
   return {
-    hospedagem, locomocao, cafe, almoco, jantar, outros,
+    hospedagem, locomocao, combustivel, cafe, almoco, jantar, outros,
     total,
     horaAula,
     totalComHoraAula: total + horaAula,
@@ -330,12 +366,52 @@ export function aggregateMeasurements(
 }
 
 
+/* ─────────────── SOMAS POR CATEGORIA DO DASHBOARD (aba CUSTOS) ───────────────
+ *
+ * Extraídas de Dashboard.tsx em 12/2026, SEM mudar a regra, para a categoria
+ * Combustível poder ser presa em smoke: pizza "Mix de despesas", quebra por
+ * categoria, comparação entre períodos, barras por período e a aba Custos do
+ * Excel liam cada uma a sua cópia destas duas funções.
+ *
+ * A regra é a do Dashboard, não a do painel (de propósito, como sempre foi):
+ * categoria comparada sem caixa e sem espaço nas pontas, TODO item da
+ * categoria entra (inclusive órfão de Outros), valor por `parseExpenseValue`.
+ * Locomoção é chamada com `CATEGORIAS_LOCOMOCAO`.
+ */
+
+type MedicaoComItens = { attachments?: TotalizableAttachment[] | null };
+
+const categoriaDoDashboard = (c: unknown): string => String(c ?? '').toUpperCase().trim();
+const valorDoDashboard = (v: TotalizableAttachment['value']): number => Number(parseExpenseValue(v)) || 0;
+const listaDeCategorias = (cats: string | readonly string[]): string[] =>
+  (typeof cats === 'string' ? [cats] : [...cats]).map(c => c.toUpperCase());
+
+/** Σ dos itens das categorias `cats` em todas as medições (Dashboard, aba CUSTOS). */
+export function somaPorCategoriaDashboard(ms: MedicaoComItens[], cats: string | readonly string[]): number {
+  const lista = listaDeCategorias(cats);
+  return ms.reduce((acc, m) =>
+    acc + (m.attachments ?? [])
+      .filter(a => lista.includes(categoriaDoDashboard(a?.category)))
+      .reduce((s, a) => s + valorDoDashboard(a?.value), 0),
+  0);
+}
+
+/** Quantas medições têm ao menos um item > 0 das categorias `cats` (a média por categoria do Dashboard). */
+export function medicoesComCategoriaDashboard(ms: MedicaoComItens[], cats: string | readonly string[]): number {
+  const lista = listaDeCategorias(cats);
+  return ms.filter(m =>
+    (m.attachments ?? []).some(a => lista.includes(categoriaDoDashboard(a?.category)) && valorDoDashboard(a?.value) > 0)
+  ).length;
+}
+
+
 /* ───────────────────────── QUEBRA POR CATEGORIA DO PAINEL ─────────────────────────
  *
- * O JSON guarda SEIS categorias (ver `ExpenseCategoryKey`), mas o Painel de
- * Medição sempre mostrou QUATRO: as três de comida aparecem somadas como
+ * O JSON guarda SETE categorias (ver `ExpenseCategoryKey`), mas o Painel de
+ * Medição sempre mostrou QUATRO grupos: as três de comida aparecem somadas como
  * "Alimentação" (Measurement.tsx — resumo por demanda, resumo WhatsApp e o
- * quadro de totais, todos com `cafe + almoco + jantar`). O card "Custo das
+ * quadro de totais, todos com `cafe + almoco + jantar`), e Combustível
+ * (12/2026) soma em Locomoção — ver `CATEGORIAS_LOCOMOCAO`. O card "Custo das
  * Demandas Internas" discrimina as despesas com o MESMO agrupamento, para o
  * gestor não ver quatro linhas no painel e outras seis no Dashboard.
  *
@@ -344,7 +420,7 @@ export function aggregateMeasurements(
  * `computeMeasurementTotals`
  * ---------------------------------------------------------------------------
  * Porque `h + l + (c+a+j) + o` daquela função NÃO cobre todo o JSON: um item
- * com `category` ausente ou fora das seis não casa com nenhum `sum()` e some
+ * com `category` ausente ou fora das sete não casa com nenhum `sum()` e some
  * da conta sem deixar rastro. Aqui ele cai em OUTROS — a quebra é uma
  * PARTIÇÃO dos itens, e `total` é a soma das quatro por construção. É o que
  * permite o card afirmar que os quatro sublabels fecham com o valor principal.
@@ -359,20 +435,22 @@ export function aggregateMeasurements(
 /** Os quatro buckets que o Painel de Medição exibe. */
 export type PanelExpenseBucket = 'hospedagem' | 'locomocao' | 'alimentacao' | 'outros';
 
-/** 6 categorias do JSON → 4 buckets do painel. Sem strings soltas nos componentes. */
+/** 7 categorias do JSON → 4 buckets do painel. Sem strings soltas nos componentes. */
 const BUCKET_POR_CATEGORIA: Record<ExpenseCategoryKey, PanelExpenseBucket> = {
   HOSPEDAGEM: 'hospedagem',
   LOCOMOCAO: 'locomocao',
+  COMBUSTIVEL: 'locomocao',
   CAFE: 'alimentacao',
   ALMOCO: 'alimentacao',
   JANTAR: 'alimentacao',
   OUTROS: 'outros',
 };
 
-/** Rótulos das seis categorias, como o painel as chama (sem o emoji). */
+/** Rótulos das sete categorias, como o painel as chama (sem o emoji). */
 export const EXPENSE_CATEGORY_LABELS: Record<ExpenseCategoryKey, string> = {
   HOSPEDAGEM: 'Hospedagem',
   LOCOMOCAO: 'Locomoção',
+  COMBUSTIVEL: 'Combustível',
   CAFE: 'Café da manhã',
   ALMOCO: 'Almoço',
   JANTAR: 'Jantar',
@@ -453,7 +531,7 @@ const zeroBreakdown = (): PanelExpenseBreakdown => ({
  * Quebra as despesas de UMA medição nos quatro buckets do painel.
  *
  * Todo item do JSON cai em exatamente um bucket; `category` ausente ou fora
- * das seis conhecidas vai para OUTROS. Único fora da partição: o órfão de
+ * das sete conhecidas vai para OUTROS. Único fora da partição: o órfão de
  * OUTROS descrito no cabeçalho, devolvido em `itensOrfaos`.
  *
  * Com `opts.itemFilter`, tudo isso vale igual — só que sobre o subconjunto de

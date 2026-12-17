@@ -400,7 +400,7 @@ export async function runModulosChecks(t: SmokeTools): Promise<number> {
     eq('filtro de instrutor pelo dono efetivo (a1 sem dono e a3 removido caem no titular)', applyFilters(rows, { ...EMPTY_FILTERS, instructorId: 'INS-T' }, F, ctx).map(r => r.item.id), ['c2', 'c3', 'b1', 'b2', 'a1', 'a3', 'a4']);
     eq('período por interseção (20-21/08 → DEM-101)', applyFilters(rows, { ...EMPTY_FILTERS, dataInicio: '2026-08-20', dataFim: '2026-08-21' }, F, ctx).map(r => r.demand.id), ['DEM-101', 'DEM-101', 'DEM-101']);
     const opts = buildFilterOptions(rows, TRAININGS, COMPANIES, INSTRUCTORS);
-    eq('opções: seis categorias na ordem do painel e Sim/Não', [opts.categoriasDespesa.map(c => c.value), opts.simNao.map(s => s.value)], [['HOSPEDAGEM', 'LOCOMOCAO', 'CAFE', 'ALMOCO', 'JANTAR', 'OUTROS'], ['sim', 'nao']]);
+    eq('opções: sete categorias na ordem do painel (Combustível depois de Locomoção) e Sim/Não', [opts.categoriasDespesa.map(c => c.value), opts.simNao.map(s => s.value)], [['HOSPEDAGEM', 'LOCOMOCAO', 'COMBUSTIVEL', 'CAFE', 'ALMOCO', 'JANTAR', 'OUTROS'], ['sim', 'nao']]);
 
     // Colunas e guarda de fonte: só paraNormalizar/blocos, nunca m.attachments direto.
     const fonte = t.semComentarios(t.ler('domain/exports/datasets/despesas.ts'));
